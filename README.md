@@ -19,7 +19,7 @@ The examples, with dummy content: [main text](latex/example/main.pdf) and
 Copy the files into the project, pinned to one version, so that the manuscript does not change when the style does:
 
 ```sh
-v=v0.1.1
+v=v0.1.2
 base=https://raw.githubusercontent.com/almakhmudov/preprint-style/$v
 curl -LO $base/latex/preprintstyle.cls          # LaTeX
 curl -LO $base/word/preprint-style.dotx         # Word, main text

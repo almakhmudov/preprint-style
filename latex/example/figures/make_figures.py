@@ -1,4 +1,4 @@
-"""Example figures of preprint-style v0.1.1, drawn with figure-style v0.4.0 and synthetic data.
+"""Example figures of preprint-style v0.1.2, drawn with figure-style v0.5.0 and synthetic data.
 Every numeric axis starts and ends on a major tick, and nothing touches the frame.
 
 column.pdf/png: one column, 84.7 mm wide (ACS single column; the text column is 85 mm).

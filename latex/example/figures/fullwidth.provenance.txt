@@ -1,8 +1,8 @@
 files: fullwidth.pdf, fullwidth.png
 script: latex/example/figures/make_figures.py
-figure-style: 0.4.0
-figure-style commit: ca9dc2d60e5258a4a5891984b5fe12c493578f0f
+figure-style: 0.5.0
+figure-style commit: fab7bd92d4e6168a6cc3909c8451613d83e82695
 matplotlib: 3.11.2
 journal: jctc (Journal of Chemical Theory and Computation; rules checked 2026-12-15)
 size: 177.8 x 52.0 mm
-date: 2026-12-27 22:00 UTC
+date: 2026-12-27 23:04 UTC

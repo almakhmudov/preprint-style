@@ -1,4 +1,4 @@
-"""Side-by-side picture of the LaTeX and Word examples (preprint-style v0.1.1), for the README.
+"""Side-by-side picture of the LaTeX and Word examples (preprint-style v0.1.2), for the README.
 
     pixi run -e figures python tools/compare_pages.py
 

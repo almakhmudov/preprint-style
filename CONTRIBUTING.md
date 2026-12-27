@@ -17,7 +17,7 @@ pixi run latex           # build the LaTeX examples
 pixi run check-latex     # examples, option variants, noplaceholders, embedded fonts, words inside the block
 pixi run check-bbox      # every word of the four example PDFs inside the text block
 pixi run check-csl       # the Zotero style against the LaTeX references (pandoc)
-pixi run -e figures figures   # draw the example figures with figure-style v0.4.0
+pixi run -e figures figures   # draw the example figures with figure-style v0.5.0
 pixi run -e figures compare   # docs/latex-word.png and docs/latex-word-si.png
 pixi run checksums       # write SHA256SUMS after a change to a distributed file
 ```

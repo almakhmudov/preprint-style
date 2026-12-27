@@ -1,9 +1,9 @@
-# preprint-style 0.1.1: tooling only. The LaTeX files need LaTeX 2023-11-01 or newer (TeX Live 2024).
+# preprint-style 0.1.2: tooling only. The LaTeX files need LaTeX 2023-11-01 or newer (TeX Live 2024).
 [workspace]
 name = "preprint-style"
 channels = ["conda-forge"]
 platforms = ["osx-arm64", "linux-64"]
-version = "0.1.1"
+version = "0.1.2"
 description = "One look for preprints and their supplements in LaTeX and Word"
 license = "MIT"
 
@@ -31,7 +31,7 @@ matplotlib-base = ">=3.8"
 numpy = ">=1.26"
 
 [feature.figures.pypi-dependencies]
-figure-style = { git = "https://github.com/almakhmudov/figure-style", tag = "v0.4.0" }
+figure-style = { git = "https://github.com/almakhmudov/figure-style", tag = "v0.5.0" }
 
 [feature.figures.tasks]
 figures = { cmd = "python make_figures.py", cwd = "latex/example/figures" }

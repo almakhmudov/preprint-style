@@ -1,4 +1,4 @@
-"""Check that the Zotero style word/preprint-style-acs.csl writes references as achemso.bst does (preprint-style v0.1.1).
+"""Check that the Zotero style word/preprint-style-acs.csl writes references as achemso.bst does (preprint-style v0.1.2).
 
     python tools/check_csl.py
 

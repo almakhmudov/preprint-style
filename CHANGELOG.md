@@ -3,6 +3,14 @@
 Versions follow [semantic versioning](https://semver.org). A change that alters how an existing document looks is at
 least a minor version.
 
+## 0.1.2 (2026-12-28)
+
+- Example figures drawn with figure-style v0.5.0: ticks 4 and 2 pt long, tick labels 4.5 pt from the axis, a colour
+  bar without tick marks, and panel letters above the y-axis titles. The LaTeX and Word examples, their PDFs and the
+  pictures in `docs/` built again. The class, the templates and the citation style are unchanged apart from their
+  version.
+- DOI of version 0.1.1 in `README.md` and `CITATION.cff`.
+
 ## 0.1.1 (2026-12-27)
 
 - Example figures drawn with figure-style v0.4.0 (inward minor ticks, smooth heat map); every numeric axis starts
