@@ -1,6 +1,6 @@
 % preprintstyle.cls -- preprint-style v0.1.0
-% One look for preprints, supplementary information and drafts; the Word template
-% word/preprint-style.dotx has the same page, fonts, sizes and spacing.
+% One look for preprints and their supplementary information; the Word templates
+% word/preprint-style.dotx and word/preprint-style-si.dotx have the same page, fonts, sizes and spacing.
 % https://github.com/almakhmudov/preprint-style -- MIT licence, see LICENSE.
 %
 % Options: a4paper (default) | letterpaper, si, lineno, noplaceholders.

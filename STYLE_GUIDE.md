@@ -1,79 +1,97 @@
 # Style guide
 
 The record of what this style decides and why. The settings themselves are in `latex/preprintstyle.cls` and
-`tools/build_dotx.py`, which share their numbers; change both together, then rebuild the templates and the examples.
+`tools/build_dotx.py`, which share these numbers; how to change them is in [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
 ## Settled
 
-- **One look in two programs.** LaTeX and Word have the same page, columns, fonts, sizes, leading, space before and
-  after, indents, rules and colours. Where Word cannot follow, the difference is listed in the README.
-- **Text block.** 177.8 mm (7 in), the widest ACS double-column figure; two columns of 85 mm with a gutter of
-  7.8 mm. ACS, RSC and AIP single-column figures (84.7, 83 and 85 mm) and the RSC and AIP double-column figures (171
-  and 170 mm) go in at 100 %, as drawn with figure-style.
-- **Text height.** A whole number of 12 pt lines: 59 on A4, 55 on US letter. Top margin 23 mm; the bottom margin is
-  what remains (24.9 and 24.3 mm), slightly larger than the top. Left and right margins equal.
+- **One look in two programs.** LaTeX and Word have the same page, fonts, sizes, leading, space before and after,
+  indents, rules and colours. Where Word cannot follow, the difference is listed in [`docs/word.md`](docs/word.md).
+- **Page.**
+
+  | | A4 | US letter (LaTeX only) |
+  |---|---|---|
+  | text block | 177.8 x 249.1 mm, 59 lines | 177.8 x 232.1 mm, 55 lines |
+  | margins: top, bottom, left and right | 23.0, 24.9, 16.1 and 16.1 mm | 23.0, 24.3, 19.05 and 19.05 mm |
+  | columns | two of 85 mm, gutter 7.8 mm | the same |
+  | running head, page number | baselines 14.5 mm from the top and 14 mm from the foot | the same |
+
+  The text block is 7 in, the widest ACS double-column figure. ACS, RSC and AIP single-column figures (84.7, 83
+  and 85 mm) fit the 85 mm column, and RSC and AIP double-column figures (171 and 170 mm) the text block, as drawn
+  with figure-style. The text height is a whole number of 12 pt lines; the bottom margin is what remains, slightly
+  larger than the top.
 - **Supplement.** One column across the 177.8 mm block, as wide as the main text, so that a full-width figure has
-  the same size in both. The long line (about 110 characters) gets 1 pt more leading: body 10 / 13 pt.
-- **One column (drafts, LaTeX only).** A measure of 140 mm, about 80 to 90 characters of body text, centred on the
-  page; full-width floats keep the 177.8 mm block.
+  the same size in both; S before every number; the label "Supplementary Information" above the title; no abstract
+  or keywords. The body is 11 / 14 pt, which gives 111 to 121 characters in a full line of the example: still long,
+  but readable with the extra leading. Figures and tables narrower than the block stand flush left with a caption as
+  wide as they are, so that caption and float share their edges.
 - **Fonts.** A Times design for text and maths (TeX Gyre Termes and newtxmath; Times New Roman), a Helvetica design
   for the title, headings, labels, captions, tables and running heads (TeX Gyre Heros; Arial), matching the Arial
-  lettering of figure-style figures. Code in a Courier design (TeX Gyre Cursor; Courier New), so that both programs
-  have it. pdfLaTeX, so that the fonts are Type 1 and embedded.
-- **Sizes.** Body 10 / 12 pt; small text (`\small`) 9 / 11 pt; captions, tables, references, notes,
-  affiliations 8 / 10 pt, as the 8 pt lettering of the figures; title 17 / 20 pt; heading 1 11 / 13 pt, headings 2
-  and 3 10 / 12 pt.
-- **Paragraphs.** Justified, hyphenated, indented by 1 em (10 pt), without space between them; no indent after a
-  heading. No widows or orphans in LaTeX; widow control in Word.
-- **Headings.** Sans-serif bold, numbered 1, 1.1, 1.1.1; the third level in italic. Numbers in a box of fixed width
-  (6, 8.5 and 11.5 mm; 8, 10.5 and 14 mm with the S of the supplement), so a long heading hangs. Space above and
-  below: 12 / 4, 9 / 3 and 6 / 2 pt. Unnumbered headings for acknowledgements, data availability and references.
-- **Title block.** Across the full width, left aligned: optional label (article type, or "Supplementary
-  Information"), title, authors with superscript affiliation marks and an asterisk for the corresponding author,
-  affiliations one per line, the corresponding author's e-mail. Then abstract and keywords between two hairlines
-  (0.5 pt, grey `#808080`), with their labels in a column of 25 mm.
-- **Labels.** Abstract, Keywords and the article type: sans-serif bold capitals,
-  8 pt, tracked by 0.5 pt (60/1000 em in LaTeX). The article type in blue.
-- **Captions.** 8 / 10 pt sans-serif, justified, with a bold label "Figure 1." or "Table 1."; figure captions below
-  the figure, table captions above the table.
-- **Tables.** 8 / 10 pt sans-serif; rules as booktabs: 0.75 pt above and below, 0.5 pt under the header row, no
+  lettering of figure-style figures; code in a Courier design (TeX Gyre Cursor; Courier New). pdfLaTeX, so that the
+  fonts are Type 1 and embedded.
+- **Sizes.**
+
+  | element | size / leading |
+  |---|---|
+  | body, abstract | 10 / 12 pt, justified, indent 1 em, no space between paragraphs (supplement 11 / 14 pt) |
+  | title | 17 / 20 pt, bold sans |
+  | authors | 10 / 13 pt sans |
+  | affiliations, corresponding author, date line | 8 / 10 pt sans |
+  | labels (Abstract, Keywords, Supplementary Information) | 8 pt bold sans capitals, tracked 0.5 pt |
+  | heading 1; headings 2 and 3 | 12 / 14 pt; 10 / 12 pt; bold, bold and italic sans |
+  | captions, tables, references, notes | 8 / 10 pt, as the lettering of the figures |
+  | running head, page number, preprint notice | 8 pt grey sans |
+
+- **Paragraphs.** Justified, hyphenated; no indent after a heading; no widows or orphans in LaTeX, widow control in
+  Word; one space between sentences (`\frenchspacing`), as Word sets them.
+- **Headings.** Numbered 1, 1.1, 1.1.1. Numbers in a box of fixed width (6, 8.5 and 11.5 mm; 8, 10.5 and 14 mm with
+  the S of the supplement), so a long heading hangs. Space above and below: 12 / 4, 9 / 3 and 6 / 2 pt. The
+  statements after the conclusions are unnumbered, in this order: Supporting Information, Author contributions,
+  Conflicts of interest, Funding, Data availability, Acknowledgements. Supporting Information comes first as in ACS
+  journals; the next ones, and Acknowledgements last before the references, follow the RSC article template.
+- **Title block.** Across the full width, left aligned: title; authors with superscript affiliation marks, an
+  asterisk for the corresponding author and an optional ORCID "iD"; affiliations one per line; the corresponding
+  author's e-mail; a date line, "Version 2, 27 December 2026". Then abstract and keywords between two hairlines
+  (0.5 pt, grey `#808080`), their labels in a column of 25 mm. No article-type label: on a preprint it states the
+  obvious.
+- **Page 1 notice.** An optional line above the page number on page 1 for the licence and "not peer reviewed";
+  empty by default, because the preprint server may print its own.
+- **ORCID.** A green (`#A6CE39`) bold "iD" in superscript after the name, linked to orcid.org. Text, not the logo,
+  so that LaTeX needs no graphics package and Word no picture.
+- **Captions.** 8 / 10 pt sans-serif, justified, with a bold label "Figure 1." or "Table 1.", number included;
+  figure captions below the figure, table captions above the table.
+- **Tables.** 8 / 10 pt sans-serif; booktabs rules, 0.75 pt above and below, 0.5 pt under the header row; no
   vertical rules; text flush with the ends of the rules.
 - **Equations.** Centred, numbered "(1)" at the right edge of the column.
-- **Colours.** Blue `#0072B2` (figure-style blue, Okabe-Ito) for links to web addresses and DOIs and for the article
-  type; red `#CC0000` for placeholders; grey `#666666` for running heads and line numbers.
+- **Colours.** Blue `#0072B2` (figure-style blue, Okabe-Ito) for links to web addresses and DOIs and for the
+  supplement label; red `#CC0000` for placeholders; grey `#666666` for running heads, page numbers, the notice and
+  line numbers.
 - **Links.** Web addresses and DOIs in blue; cross-references and citations in black, because Word cannot colour
-  its cross-reference fields and Zotero's citations, and both programs should look alike.
+  its cross-reference fields and Zotero's citations.
 - **Running heads.** Pages after the first: short title at the left, authors (or "Supplementary Information") at the
-  right, 8 pt grey sans-serif, no rule. Page number centred at the foot of every page; S1, S2 in the supplement.
-- **Placeholders.** Bold red; the LaTeX option `final` turns any placeholder left into an error.
-- **References.** ACS style with article titles and DOIs, numbered superscript citations: `achemso.bst` with
-  natbib in LaTeX; in Word, `word/preprint-style-acs.csl`, derived from the CSL "American Chemical Society" style
-  so that it writes the same text as achemso (DOI as "DOI: ...", no issue numbers, all authors up to 15 and the
-  first author with "et al." from 16, titles and journal names as stored). Reference list 8 / 10 pt, ragged right, the
-  number in parentheses in a hanging indent.
+  right, no rule. Page number centred at the foot of every page; S1, S2 in the supplement.
+- **Placeholders.** Bold red; the LaTeX option `noplaceholders` turns any placeholder left into an error.
+- **References.** ACS style with article titles and DOIs and superscript citations: `achemso.bst` with natbib in
+  LaTeX, without natbib's 1 pt kern before the number; in Word, `word/preprint-style-acs.csl`, derived from the CSL
+  "American Chemical Society" style so that it writes the same text. Reference list 8 / 10 pt, ragged right, the
+  number in parentheses hanging.
 - **Floats (LaTeX).** Up to 90 % of a page for floats at the top, at least 7 % text, float pages at least 80 % full
-  and filled from the top, so that a figure is rarely alone on a page in the middle of white space. `\raggedbottom`.
-- **Supplement.** Option `si` and the templates `*-si.dotx`: one column across the text block, S before every
-  number, the label "Supplementary Information" above the title, no abstract or keywords; one rule closes the title
-  block.
+  and filled from the top. `\raggedbottom`.
 - **Distribution.** Projects copy the files pinned to a tag; each file names its version; `SHA256SUMS` lists the
-  checksums of the five distributed files for each version.
+  checksums of the four distributed files (the class, two templates, the citation style).
 - **Versions.** Semantic versions with tags `vX.Y.Z`. A change that alters how an existing document looks is at
   least a minor version.
 
 ## Provisional
 
 - Header and footer distances in Word (10.65 and 13.2 mm) are measured so that the baselines fall where LaTeX puts
-  them (14.5 mm from the top, 14 mm from the foot); they depend on how Word places a line of exact height and were
-  measured with Word for Mac (version current on 2026-12-27).
+  them; they depend on how Word places a line of exact height, measured with Word for Mac in December 2026.
 - Lists: 5 mm indent, no space between items, 4 pt above and below the list in LaTeX.
-- The Word paragraph style Bibliography for lists inserted by Zotero: not yet tested with Zotero, which may set its
-  own indents and spacing.
+- The Word paragraph style Bibliography for lists inserted by Zotero: not yet tested inside Zotero.
 
 ## To be decided
 
-- Maths font in Word: Cambria Math (every Word has it) or STIX Two Math (closer to Times; part of macOS, to be
-  installed on Windows). The templates keep Cambria Math for now.
+- Maths font in Word: Cambria Math (every Word has it) or STIX Two Math (closer to Times). Cambria Math for now.
 - A style for footnotes beyond their size (8 / 10 pt).
 - A thesis or report variant.
 
@@ -81,19 +99,21 @@ The record of what this style decides and why. The settings themselves are in `l
 
 - 2026-12-27: name, scope and licence; a class of its own on top of `article`, not REVTeX; pdfLaTeX with TeX Gyre
   Termes, newtxmath and TeX Gyre Heros, Times New Roman and Arial in Word; A4 by default with a letter option; two
-  columns of about 85 mm with a gutter of about 8 mm in a text block of about 178 mm; 10 / 12 pt body; captions and
-  tables 8 pt sans-serif; numbered sans-serif headings; references with achemso.bst and Zotero's ACS style; options
-  si, lineno, final; versions pinned by copying files, with checksums; the Word template also in two columns.
-- 2026-12-27, in building version 0.1.0: text block 177.8 mm with a 7.8 mm gutter, so that ACS double-column and
-  AIP single-column figures fit exactly; 59 / 55 lines; one-column measure 140 mm with full-width floats at
-  177.8 mm; internal links black; code in TeX Gyre Cursor and Courier New; Word templates for letter paper as
-  separate files; the rule under the title block is the bottom border of the Keywords paragraph in Word, so the
-  supplement templates keep a Keywords line.
-- 2026-12-27: references: achemso.bst in LaTeX, and in Word a CSL style derived from the CSL "American Chemical
-  Society" style that matches its output, rather than moving LaTeX towards the CSL repository's ACS Guide 2026
-  details. The CSL file keeps its CC BY-SA 3.0 licence.
-- 2026-12-27: no summary or "Significance" box: a preprint does not need one. `\summarybox` and the Word
-  styles Summary Box Title and Summary Box are removed.
-- 2026-12-27: the supplement as wide as the main text: one column of 177.8 mm instead of 140 mm, body 10 / 13 pt
-  for the long line; no abstract or keywords in the supplement. The draft option `onecolumn` keeps 140 mm. A Word
-  example of the supplement, exported by Word, beside the LaTeX one.
+  columns of about 85 mm in a text block of about 178 mm; 10 / 12 pt body; captions and tables 8 pt sans-serif;
+  numbered sans-serif headings; references with achemso.bst and a matching Zotero style; versions pinned by
+  copying files, with checksums.
+- 2026-12-27, in building version 0.1.0: text block 177.8 mm with a 7.8 mm gutter; 59 / 55 lines; internal links
+  black; code in TeX Gyre Cursor and Courier New. (Superseded: Word templates for letter paper as separate files;
+  in the supplement templates a Keywords line whose border is the rule under the title block.)
+- 2026-12-27: in Word a CSL style derived from the CSL "American Chemical Society" style that matches achemso.bst,
+  rather than moving LaTeX towards the CSL repository's details. The CSL file keeps its CC BY-SA 3.0 licence.
+- 2026-12-27: no summary or "Significance" box: a preprint does not need one.
+- 2026-12-27: the supplement as wide as the main text, one column of 177.8 mm, without abstract or keywords.
+- 2026-12-27, after an editorial review: the supplement body 11 / 14 pt (10 / 13 gave 125 to 135 characters a
+  line); narrow floats in the supplement flush left with captions as wide as they are; heading 1 12 / 14 pt; a
+  date and version line, optional ORCID iDs and an optional page-1 notice; no article-type label; statements
+  after the conclusions in the order above; `\frenchspacing`; no kern before superscript citations; bold caption
+  numbers in Word. Removed for simplicity: the one-column draft option (no Word twin, and the source of a fault
+  that moved full-width floats into the margin), the letter-paper Word templates (LaTeX keeps `letterpaper`), and
+  the `cleveref` option (cleveref is always loaded). The option `final` is renamed `noplaceholders`, because
+  `final` is a standard LaTeX option. A check that every word of the example PDFs lies inside the text block.

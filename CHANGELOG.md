@@ -7,19 +7,21 @@ least a minor version.
 
 First version.
 
-- LaTeX class `preprintstyle.cls` on top of `article`: two columns of 85 mm in a 177.8 mm text block, or one column
-  of 140 mm for drafts; A4 or US letter; options `si` (one column across the block, 10 / 13 pt, no abstract),
-  `lineno`, `final` and `cleveref`; title block with affiliations and the
-  corresponding author, abstract and keywords across the full width; numbered sans-serif headings; 8 pt sans-serif
-  captions and tables with booktabs rules; `\ph` and `\panel`; ACS references with titles and DOIs
-  through achemso; PDF title and authors from the title block.
-- Word templates with the same layout and styles, written by `tools/build_dotx.py`: A4 and letter, two columns and
-  supplementary information; the style Table Caption keeps a caption with the table below it.
-  `tools/check_dotx.py` lists every style and the sections.
+- LaTeX class `preprintstyle.cls` on top of `article`: two columns of 85 mm in a 177.8 mm text block; A4 or US
+  letter; options `si` (one column across the block, body 11 / 14 pt, no abstract), `lineno` and `noplaceholders`;
+  title block with affiliations, the corresponding author, optional ORCID iDs (`\orcid`) and a date line
+  (`\version`, `\date`); abstract and keywords across the full width; an optional notice above the page number on
+  page 1 (`\preprintnotice`); numbered sans-serif headings; 8 pt sans-serif captions and tables with booktabs rules;
+  `\ph` and `\panel`; cleveref; ACS references with titles and DOIs through achemso; PDF title and authors from
+  the title block.
+- Word templates `preprint-style.dotx` and `preprint-style-si.dotx` with the same layout and styles, written by
+  `tools/build_dotx.py`; `tools/check_dotx.py` lists every style and the sections.
 - Examples of the main text and the supplementary information in LaTeX and Word, with dummy content and two
-  figures drawn with figure-style v0.3.0; the Word examples exported to PDF by Word.
+  figures drawn with figure-style v0.3.0; the Word examples exported to PDF by Word, with title and authors written
+  in by `tools/pdf_info.py`.
 - Zotero citation style `word/preprint-style-acs.csl` ("ACS (preprint-style)", CC BY-SA 3.0), derived from the CSL
   "American Chemical Society" style so that Word references read as the LaTeX ones; `tools/check_csl.py` compares
   them entry by entry with pandoc.
-- `SHA256SUMS` for the six distributed files, `tools/checksums.py` to write and verify it.
-- Checks on GitHub Actions: LaTeX examples and option variants with TeX Live, reproducible Word templates.
+- `SHA256SUMS` for the four distributed files, `tools/checksums.py` to write and verify it.
+- Checks on GitHub Actions: LaTeX examples and option variants with TeX Live, every word of the example PDFs inside
+  the text block (`tools/check_bbox.py`), the citation style, reproducible Word templates.

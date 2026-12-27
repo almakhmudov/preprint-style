@@ -2,14 +2,13 @@ cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
 type: software
 title: "preprint-style"
-abstract: "A versioned preprint style with the same look in LaTeX and Word: a LaTeX class and Word templates for two-column preprints, one-column supplementary information and drafts, with references in the style of the American Chemical Society."
+abstract: "A versioned preprint style with the same look in LaTeX and Word: a LaTeX class and Word templates for two-column preprints and one-column supplementary information, with references in the style of the American Chemical Society."
 authors:
   - family-names: Makhmudov
     given-names: Albert
     affiliation: "KU Leuven"
     orcid: "https://orcid.org/0000-0002-0776-4930"
 version: 0.1.0
-date-released: 2026-12-27
 license: MIT
 repository-code: "https://github.com/almakhmudov/preprint-style"
 keywords:
