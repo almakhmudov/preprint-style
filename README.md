@@ -147,7 +147,8 @@ pane; the important ones:
 | Heading 1, 2, 3 | numbered headings |
 | Heading Unnumbered | Acknowledgements, Data availability, References |
 | First Paragraph, Body Text | the paragraph after a heading (no indent), and the others |
-| Figure, caption, Caption Label | the paragraph that holds a picture, its caption, and the bold "Figure 1." |
+| Figure, caption, Caption Label | the paragraph that holds a picture, its caption, and the bold "Figure 1." or "Table 1." |
+| Table Caption | the caption above a table: the caption style, kept on the page of the table below it |
 | Table Text and the table style Booktabs | tables with rules as in LaTeX |
 | Equation | Tab, the equation, Tab, the number: centred, number at the right edge of the column |
 | List Bullet, List Number | lists |

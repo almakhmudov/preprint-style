@@ -255,6 +255,8 @@ def styles_xml(v: Variant) -> str:
         pstyle("Figure", "Figure", f'<w:keepNext/>{spacing(0, 0)}<w:jc w:val="center"/>', nxt="caption"),
         pstyle("caption", "caption", f'{spacing(6, 4, 10)}<w:jc w:val="both"/>',
                f"{fonts(SANS)}{size(8)}", nxt="FirstParagraph", extra='<w:uiPriority w:val="35"/><w:unhideWhenUsed/>'),
+        # a caption above a table: the caption kept on the page of the table below it
+        pstyle("TableCaption", "Table Caption", "<w:keepNext/><w:keepLines/>", based="caption", nxt="TableText"),
         pstyle("TableText", "Table Text", f'{spacing(0, 0, 10)}<w:jc w:val="left"/>', f"{fonts(SANS)}{size(8)}"),
         pstyle("Equation", "Equation", f"{eq_tabs}{spacing(6, 6)}<w:jc w:val=\"left\"/>", nxt="FirstParagraph"),
         # ---- lists, references, notes

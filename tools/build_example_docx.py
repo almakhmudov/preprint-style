@@ -272,8 +272,7 @@ def body() -> str:
 
     # full-width table: a one-column section between two continuous breaks
     out.append(break_paragraph(b.sect_pr(V, cols=2, continuous=True)))
-    # the caption stands above the table and is kept with it on one page
-    out.append(p("caption", t("Table ", '<w:rStyle w:val="CaptionLabel"/>'),
+    out.append(p("TableCaption", t("Table ", '<w:rStyle w:val="CaptionLabel"/>'),
                  seq("Table", 1).replace("<w:r><w:t>", '<w:r><w:rPr><w:rStyle w:val="CaptionLabel"/></w:rPr><w:t>'),
                  t(". ", '<w:rStyle w:val="CaptionLabel"/>'),
                  t("Parameters of the example. A table across both columns is set in a section of one column; "
@@ -287,7 +286,6 @@ def body() -> str:
         [t("B"), t("3.5"), t("1.60"), t("0"), t("0.000"), t("model only")],
         [t("C"), t("6.0"), t("1.60"), t("0"), t("0.000"), t("model only")],
     ]
-    out[-1] = out[-1].replace('<w:pStyle w:val="caption"/>', '<w:pStyle w:val="caption"/><w:keepNext/>', 1)
     out.append(table(cols, rows))
     out.append(break_paragraph(b.sect_pr(V, cols=1, continuous=True), before=14))  # \dbltextfloatsep
 

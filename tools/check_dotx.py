@@ -18,7 +18,7 @@ W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
 REQUIRED = [
     "Normal", "Body Text", "First Paragraph", "Article Type", "Title", "Author", "Affiliation",
     "Corresponding Author", "Abstract", "Keywords", "heading 1", "heading 2", "heading 3", "Heading Unnumbered",
-    "Figure", "caption", "Table Text", "Booktabs", "Equation", "List Bullet",
+    "Figure", "caption", "Table Caption", "Table Text", "Booktabs", "Equation", "List Bullet",
     "List Number", "Bibliography", "footnote text", "header", "footer", "Label", "Caption Label", "Placeholder",
     "Hyperlink", "Run-in Heading", "Code",
 ]

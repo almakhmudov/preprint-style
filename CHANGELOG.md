@@ -13,7 +13,8 @@ First version.
   captions and tables with booktabs rules; `\ph` and `\panel`; ACS references with titles and DOIs
   through achemso; PDF title and authors from the title block.
 - Word templates with the same layout and styles, written by `tools/build_dotx.py`: A4 and letter, two columns and
-  supplementary information. `tools/check_dotx.py` lists every style and the sections.
+  supplementary information; the style Table Caption keeps a caption with the table below it.
+  `tools/check_dotx.py` lists every style and the sections.
 - Examples in LaTeX and Word with dummy content and two figures drawn with figure-style v0.3.0; the Word example
   exported to PDF by Word.
 - Zotero citation style `word/preprint-style-acs.csl` ("ACS (preprint-style)", CC BY-SA 3.0), derived from the CSL
