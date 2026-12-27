@@ -16,7 +16,7 @@ jobs:
       - run: |
           sudo apt-get update
           sudo apt-get install --no-install-recommends -y latexmk texlive-latex-recommended texlive-latex-extra \
-            texlive-fonts-recommended texlive-fonts-extra tex-gyre texlive-science texlive-publishers \
+            texlive-fonts-recommended texlive-fonts-extra tex-gyre texlive-science texlive-publishers texlive-plain-generic \
             poppler-utils pandoc
       - run: python3 tools/check_latex.py
       - run: python3 tools/check_bbox.py
