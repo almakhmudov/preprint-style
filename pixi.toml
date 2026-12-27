@@ -1,0 +1,37 @@
+# preprint-style 0.1.0: tooling only. The LaTeX files need a TeX distribution (TeX Live 2023 or newer).
+[workspace]
+name = "preprint-style"
+channels = ["conda-forge"]
+platforms = ["osx-arm64", "linux-64"]
+version = "0.1.0"
+description = "One look for preprints, supplements and drafts in LaTeX and Word"
+license = "MIT"
+
+[dependencies]
+python = ">=3.11,<3.14"
+poppler = "*"
+
+[tasks]
+# Word templates and example document, written by standard-library Python
+dotx = "python tools/build_dotx.py && python tools/build_example_docx.py"
+check-dotx = "python tools/check_dotx.py word/preprint-style.dotx word/preprint-style-si.dotx word/preprint-style-letter.dotx word/preprint-style-si-letter.dotx word/example.docx"
+reproducible = "python tools/build_dotx.py --check && python tools/build_example_docx.py --check"
+# LaTeX examples (latexmk and pdflatex from the TeX distribution on PATH)
+latex = { cmd = "latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex supplement.tex", cwd = "latex/example" }
+check-latex = "python tools/check_latex.py"
+checksums = "python tools/checksums.py"
+verify = "python tools/checksums.py --verify"
+
+[feature.figures.dependencies]
+matplotlib-base = ">=3.8"
+numpy = ">=1.26"
+
+[feature.figures.pypi-dependencies]
+figure-style = { git = "https://github.com/almakhmudov/figure-style", tag = "v0.3.0" }
+
+[feature.figures.tasks]
+figures = { cmd = "python make_figures.py", cwd = "latex/example/figures" }
+compare = "python tools/compare_pages.py"
+
+[environments]
+figures = ["figures"]
