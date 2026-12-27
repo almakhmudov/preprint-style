@@ -1,6 +1,6 @@
-% supplement.tex -- example of preprint-style v0.1.0 with the options si and onecolumn. Dummy content.
+% supplement.tex -- example of preprint-style v0.1.0 with the option si. Dummy content.
 % Build: latexmk -pdf supplement.tex
-\documentclass[si,onecolumn,cleveref]{preprintstyle}
+\documentclass[si,cleveref]{preprintstyle}
 
 \title{A two-column preprint set with preprint-style: page, type and references}
 \runningtitle{A two-column preprint set with preprint-style}
@@ -11,12 +11,6 @@
 \affiliation[1]{Department of Examples, Example University, 1000 Example City, Country}
 \affiliation[2]{Institute of Samples, Sample Institute, 2000 Sample Town, Country}
 \email{ben.sample@example.org}
-
-\begin{abstract}
-The supplementary information is set in one column of \qty{140}{mm}, a comfortable measure for the body text.
-Sections, equations, figures, tables and pages are numbered with the prefix S. Figures and tables across the full
-width take the \qty{177.8}{mm} of the two-column layout.
-\end{abstract}
 
 \begin{document}
 \maketitle
@@ -32,11 +26,10 @@ The model of the main text is repeated here with its own number:
 with two further examples in \cref{fig:si-wide}.\cite{virtanen2020}
 
 \subsection{Text in one column}
-In one column the measure is \qty{140}{mm}, about 80 to 90 characters of body text per line, which is easier to read
-than the full width of the page. The type sizes, headings, captions and tables are those of the two-column layout,
-so that the main text and the supplement look alike. Figures drawn for one column of the main text, \qty{85}{mm}
-wide, fit the measure as they are; figures drawn for the full width are set across the whole text block of the
-two-column page.
+The supplementary information is set in one column across the whole text block of \qty{177.8}{mm}, as wide as the
+main text, and has no abstract. Sections, equations, figures, tables and pages are numbered with the prefix S. The
+type sizes, headings, captions and tables are those of the main text; only the leading of the body is \qty{1}{pt}
+larger, \qty{10}{pt} on \qty{13}{pt}, because a long line is easier to follow with more space between the lines.
 
 \begin{table}[htb]
   \caption{Residuals of the fit of \cref{eq:si-model} for three noise levels.}
@@ -54,23 +47,24 @@ two-column page.
 \end{table}
 
 \section{Additional figures}
-\begin{figure*}[htb]
+
+A figure drawn for the full width of the main text, such as \cref{fig:si-wide}, fills the text block; one drawn for a
+column of the main text, \qty{84.7}{mm} wide, is centred, as \cref{fig:si-column} shows. Both go in at their
+printed size.
+
+\begin{figure}[htb]
   \centering
   \includegraphics{figures/fullwidth}
   \caption{Three kinds of panel across the full width of \qty{177.8}{mm}. \panel{a}~Histogram of 4000 synthetic
   lengths with the normal density. \panel{b}~Extension against load with a straight-line fit. \panel{c}~A signed field
   on the diverging colour map, with limits symmetric about zero.}
   \label{fig:si-wide}
-\end{figure*}
-
-\Cref{fig:si-wide} is set in \texttt{figure*}, which in one column spans the full text block of the two-column page.
-A figure drawn for one column of the main text is set in \texttt{figure} and stays within the measure, as
-\cref{fig:si-column} shows.
+\end{figure}
 
 \begin{figure}[htb]
   \centering
   \includegraphics{figures/column}
-  \caption{The figure of one column from the main text, \qty{84.7}{mm} wide, within the measure of \qty{140}{mm}.}
+  \caption{The figure of one column from the main text, \qty{84.7}{mm} wide, centred in the text block.}
   \label{fig:si-column}
 \end{figure}
 

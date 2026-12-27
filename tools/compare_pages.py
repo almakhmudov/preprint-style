@@ -2,8 +2,9 @@
 
     pixi run -e figures python tools/compare_pages.py
 
-Renders page 1 of latex/example/main.pdf and word/example.pdf with Ghostscript (gs on PATH) and writes
-docs/latex-word.png: LaTeX on the left, Word on the right.
+Renders page 1 of the LaTeX and Word examples with Ghostscript (gs on PATH): LaTeX on the left, Word on the
+right. docs/latex-word.png from main.pdf and example.pdf, docs/latex-word-si.png from supplement.pdf and
+example-si.pdf.
 """
 
 from __future__ import annotations
@@ -28,10 +29,21 @@ def render(pdf: Path, out: Path) -> Image.Image:
     return Image.open(out).convert("RGB")
 
 
+PAIRS = [
+    ("latex/example/main.pdf", "word/example.pdf", "preprint-style.dotx", "docs/latex-word.png"),
+    ("latex/example/supplement.pdf", "word/example-si.pdf", "preprint-style-si.dotx", "docs/latex-word-si.png"),
+]
+
+
 def main() -> None:
+    for tex, word, template, name in PAIRS:
+        side_by_side(ROOT / tex, ROOT / word, template, ROOT / name)
+
+
+def side_by_side(tex: Path, word: Path, template: str, out: Path) -> None:
     with tempfile.TemporaryDirectory() as tmp:
-        left = render(ROOT / "latex/example/main.pdf", Path(tmp) / "l.png")
-        right = render(ROOT / "word/example.pdf", Path(tmp) / "r.png")
+        left = render(tex, Path(tmp) / "l.png")
+        right = render(word, Path(tmp) / "r.png")
     head = 56
     width, height = left.width + right.width + 3 * GAP, max(left.height, right.height) + head + GAP
     canvas = Image.new("RGB", (width, height), "#E6E6E6")
@@ -43,8 +55,7 @@ def main() -> None:
     except OSError:
         font = ImageFont.load_default()
     draw.text((GAP, 14), "LaTeX (pdfLaTeX, preprintstyle.cls)", fill="#333333", font=font)
-    draw.text((2 * GAP + left.width, 14), "Word (preprint-style.dotx, exported to PDF)", fill="#333333", font=font)
-    out = ROOT / "docs" / "latex-word.png"
+    draw.text((2 * GAP + left.width, 14), f"Word ({template}, exported to PDF)", fill="#333333", font=font)
     out.parent.mkdir(exist_ok=True)
     canvas.save(out, optimize=True)
     print(out.relative_to(ROOT))

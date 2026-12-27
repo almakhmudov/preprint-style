@@ -25,6 +25,7 @@
 \DeclareOption{cleveref}{\pps@creftrue}
 \DeclareOption*{\PassOptionsToClass{\CurrentOption}{article}}
 \ProcessOptions\relax
+\ifpps@si \pps@twocolfalse \fi % the supplement is set in one column
 
 \ifpps@twocol
   \LoadClass[10pt,twocolumn]{article}
@@ -35,11 +36,13 @@
 % ---------------------------------------------------------------- page
 % The 177.8 mm text block is the widest ACS double-column figure (7 in); two
 % columns of 85 mm with a 7.8 mm gutter, so ACS (84.7 mm), RSC (83 mm) and AIP
-% (85 mm) single-column figures fit at 100 %. One column: a 140 mm measure,
-% centred; full-width floats (figure*, table*) still take the 177.8 mm. Text height: a whole number of
-% 12 pt lines (59 on A4, 55 on US letter), top margin 23 mm.
+% (85 mm) single-column figures fit at 100 %. One column (draft): a 140 mm measure,
+% centred; full-width floats (figure*, table*) still take the 177.8 mm. Supplementary
+% information (si): one column across the whole 177.8 mm block, as wide as the main text.
+% Text height: a whole number of 12 pt lines (59 on A4, 55 on US letter), top margin 23 mm.
 \newlength\pps@fullwidth   \setlength\pps@fullwidth{177.8mm}
 \newlength\pps@onecolwidth \setlength\pps@onecolwidth{140mm}
+\ifpps@si \setlength\pps@onecolwidth{\pps@fullwidth}\fi
 \RequirePackage{geometry}
 \ifpps@letter
   \geometry{letterpaper, lines=55, footskip=10.3mm}
@@ -86,6 +89,12 @@
 \renewcommand\small{\@setfontsize\small{9}{11}}
 \renewcommand\footnotesize{\@setfontsize\footnotesize{8}{10}}
 \newcommand\pps@eight{\fontsize{8}{10}\selectfont}
+% the long line of the supplement (177.8 mm) reads better with 1 pt more leading: 10/13
+\ifpps@si
+  \let\pps@normalsize\normalsize
+  \renewcommand\normalsize{\pps@normalsize\fontsize{10}{13}\selectfont}
+  \normalsize
+\fi
 \newcommand\pps@label[1]{%
   {\sffamily\bfseries\fontsize{8}{10}\selectfont\textls[60]{\MakeUppercase{#1}}}}
 
@@ -182,7 +191,7 @@
 \setlength\@dblfptop{0pt}\setlength\@dblfpsep{12pt plus 2pt}\setlength\@dblfpbot{0pt plus 1fil}
 
 % one column: figure* and table* span the 177.8 mm block, centred on the page
-\ifpps@twocol\else
+\ifdim\pps@onecolwidth<\pps@fullwidth
   \newlength\pps@outdent
   \setlength\pps@outdent{\dimexpr(\pps@fullwidth-\pps@onecolwidth)/2\relax}
   \renewenvironment{figure*}[1][\fps@figure]
@@ -241,7 +250,12 @@
   }
 \NewDocumentCommand \email { m }
   { \seq_gput_right:Nn \g__pps_emails_seq { \href{mailto:#1}{#1} } }
-\NewDocumentCommand \keywords { m } { \tl_gset:Nn \g__pps_keywords_tl {#1} }
+\NewDocumentCommand \keywords { m }
+  {
+    \ifpps@si
+      \ClassWarning{preprintstyle}{The~supplementary~information~has~no~keywords;~not~printed}
+    \else \tl_gset:Nn \g__pps_keywords_tl {#1} \fi
+  }
 \NewDocumentCommand \articletype { m } { \tl_gset:Nn \g__pps_type_tl {#1} }
 \NewDocumentCommand \runningtitle { m } { \tl_gset:Nn \g__pps_runtitle_tl {#1} }
 \NewDocumentCommand \runningauthor { m } { \tl_gset:Nn \g__pps_runauthor_tl {#1} }
@@ -251,7 +265,9 @@
     \bool_if:NT \g__pps_titledone_bool
       { \ClassError{preprintstyle}{abstract~after~\string\maketitle}
           {Put~the~abstract~before~\string\maketitle;~it~is~part~of~the~title~block.} }
-    \tl_gset:Nn \g__pps_abstract_tl {#1}
+    \ifpps@si
+      \ClassWarning{preprintstyle}{The~supplementary~information~has~no~abstract;~not~printed}
+    \else \tl_gset:Nn \g__pps_abstract_tl {#1} \fi
   } { }
 
 \cs_new:Npn \pps_authors: { \seq_use:Nnnn \g__pps_authors_seq { ~and~ } { ,~ } { ~and~ } }
@@ -288,15 +304,20 @@
     {\sffamily\fontsize{8}{10}\selectfont \pps_affils: \pps_emails: }
     \vspace{9pt}
     \pps_rule:
-    \vspace{7pt}
-    \justifying
-    \tl_if_empty:NF \g__pps_abstract_tl
-      { \pps_labelled:nn {Abstract} { \g__pps_abstract_tl } }
-    \tl_if_empty:NF \g__pps_keywords_tl
-      { \vspace{4pt} \pps_labelled:nn {Keywords} { \g__pps_keywords_tl } }
-    \vspace{7pt}
-    \pps_rule:
-    \vspace{14pt}
+    % abstract and keywords between two rules; none (as in the supplement): one rule
+    \bool_if:nT { ! \tl_if_empty_p:N \g__pps_abstract_tl || ! \tl_if_empty_p:N \g__pps_keywords_tl }
+      {
+        \vspace{7pt}
+        \justifying
+        \tl_if_empty:NF \g__pps_abstract_tl
+          { \pps_labelled:nn {Abstract} { \g__pps_abstract_tl } }
+        \tl_if_empty:NF \g__pps_keywords_tl
+          { \vspace{4pt} \pps_labelled:nn {Keywords} { \g__pps_keywords_tl } }
+        \vspace{7pt}
+        \pps_rule:
+      }
+    % 14 pt to the text; in one column the first heading takes no more than that (\addvspace)
+    \ifpps@twocol \vspace{14pt} \else \addvspace{14pt} \fi
     \endgroup
   }
 \cs_new_protected:Npn \pps_pdfinfo:

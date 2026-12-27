@@ -129,7 +129,7 @@ def png_size(data: bytes) -> tuple[int, int]:
     return width, height
 
 
-def figure(name: str, number: int, caption: list[str]) -> list[str]:
+def figure(name: str, number: int, caption: list[str], prefix: str = "") -> list[str]:
     data = (FIGURES / f"{name}.png").read_bytes()
     MEDIA[f"{name}.png"] = data
     rid = f"rIdImage{len(MEDIA)}"
@@ -147,7 +147,7 @@ def figure(name: str, number: int, caption: list[str]) -> list[str]:
         '<a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic>'
         "</wp:inline></w:drawing></w:r>"
     )
-    label = f'<w:r><w:rPr><w:rStyle w:val="CaptionLabel"/></w:rPr><w:t xml:space="preserve">Figure </w:t></w:r>'
+    label = f'<w:r><w:rPr><w:rStyle w:val="CaptionLabel"/></w:rPr><w:t xml:space="preserve">Figure {prefix}</w:t></w:r>'
     number_field = seq("Figure", number).replace("<w:r><w:t>", '<w:r><w:rPr><w:rStyle w:val="CaptionLabel"/></w:rPr><w:t>')
     dot = '<w:r><w:rPr><w:rStyle w:val="CaptionLabel"/></w:rPr><w:t xml:space="preserve">. </w:t></w:r>'
     return [p("Figure", drawing), p("caption", label, number_field, dot, *caption)]
@@ -164,10 +164,13 @@ def cell(text: str, width: int, align: str = "left", margin: str = "") -> str:
 FLUSH = ('<w:tcMar><w:left w:w="0" w:type="dxa"/></w:tcMar>', '<w:tcMar><w:right w:w="0" w:type="dxa"/></w:tcMar>')
 
 
-def table(columns: list[tuple[int, str]], rows: list[list[str]]) -> str:
+def table(columns: list[tuple[int, str]], rows: list[list[str]], centred: bool = False) -> str:
+    """A booktabs table: across the text block, or (centred) at the width of its columns."""
     grid = "".join(f'<w:gridCol w:w="{w}"/>' for w, _ in columns)
+    width = (f'<w:tblW w:w="{sum(w for w, _ in columns)}" w:type="dxa"/><w:jc w:val="center"/>' if centred
+             else '<w:tblW w:w="5000" w:type="pct"/>')
     out = [
-        '<w:tbl><w:tblPr><w:tblStyle w:val="Booktabs"/><w:tblW w:w="5000" w:type="pct"/>'
+        f'<w:tbl><w:tblPr><w:tblStyle w:val="Booktabs"/>{width}'
         '<w:tblLayout w:type="fixed"/>'
         '<w:tblLook w:val="0460" w:firstRow="1" w:lastRow="1" w:firstColumn="0" w:lastColumn="0" '
         f'w:noHBand="1" w:noVBand="1"/></w:tblPr><w:tblGrid>{grid}</w:tblGrid>'
@@ -188,6 +191,18 @@ def break_paragraph(sect: str, before: int = 0) -> str:
     """An empty paragraph that ends a section (Word keeps section properties in a paragraph); before in points."""
     return (f'<w:p><w:pPr><w:spacing w:before="{before * 20}" w:after="0" w:line="20" w:lineRule="exact"/>{sect}'
             '</w:pPr></w:p>')
+
+
+def table_caption(number: int, text: str, prefix: str = "") -> str:
+    lab = '<w:rStyle w:val="CaptionLabel"/>'
+    return p("TableCaption", t(f"Table {prefix}", lab),
+             seq("Table", number).replace("<w:r><w:t>", f'<w:r><w:rPr>{lab}</w:rPr><w:t>'), t(". ", lab), t(text))
+
+
+def ref(n: int, authors: str, title: str, journal: str, year: str, vol: str, pages: str, doi: str) -> str:
+    """A reference as achemso.bst writes it (and word/preprint-style-acs.csl)."""
+    return p("Bibliography", t(f"({n})"), tab(), t(f"{authors} {title}. "), it(journal), t(" "), bold(year),
+             t(", "), it(vol), t(f", {pages}, DOI: "), link(f"https://doi.org/{doi}", doi), t("."))
 
 
 # ------------------------------------------------------------------ content of main.tex
@@ -272,11 +287,8 @@ def body() -> str:
 
     # full-width table: a one-column section between two continuous breaks
     out.append(break_paragraph(b.sect_pr(V, cols=2, continuous=True)))
-    out.append(p("TableCaption", t("Table ", '<w:rStyle w:val="CaptionLabel"/>'),
-                 seq("Table", 1).replace("<w:r><w:t>", '<w:r><w:rPr><w:rStyle w:val="CaptionLabel"/></w:rPr><w:t>'),
-                 t(". ", '<w:rStyle w:val="CaptionLabel"/>'),
-                 t("Parameters of the example. A table across both columns is set in a section of one column; "
-                   "numbers are aligned on the decimal marker.")))
+    out.append(table_caption(1, "Parameters of the example. A table across both columns is set in a section of one "
+                                "column; numbers are aligned on the decimal marker."))
     w = b.FULL // 6
     cols = [(w, "left"), (w, "center"), (w, "center"), (w, "center"), (w, "center"), (b.FULL - 5 * w, "left")]
     rows = [
@@ -304,10 +316,6 @@ def body() -> str:
     out.append(p("FirstParagraph", t("The figures are drawn by the script "), code("make_figures.py"),
                  t(" in the folder "), code("figures"), t(".")))
     out.append(p("HeadingUnnumbered", t("References")))
-
-    def ref(n: int, authors: str, title: str, journal: str, year: str, vol: str, pages: str, doi: str) -> str:
-        return p("Bibliography", t(f"({n})"), tab(), t(f"{authors} {title}. "), it(journal), t(" "), bold(year),
-                 t(", "), it(vol), t(f", {pages}, DOI: "), link(f"https://doi.org/{doi}", doi), t("."))
 
     out.append(ref(1, "Wong, B.", "Points of view: Color blindness", "Nature Methods", "2011", "8", "441",
                    "10.1038/nmeth.1618"))

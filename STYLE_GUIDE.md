@@ -12,8 +12,10 @@ The record of what this style decides and why. The settings themselves are in `l
   and 170 mm) go in at 100 %, as drawn with figure-style.
 - **Text height.** A whole number of 12 pt lines: 59 on A4, 55 on US letter. Top margin 23 mm; the bottom margin is
   what remains (24.9 and 24.3 mm), slightly larger than the top. Left and right margins equal.
-- **One column.** A measure of 140 mm, about 80 to 90 characters of body text, centred on the page. Full-width
-  floats keep the 177.8 mm block, so that a full-width figure has the same size in the main text and the supplement.
+- **Supplement.** One column across the 177.8 mm block, as wide as the main text, so that a full-width figure has
+  the same size in both. The long line (about 110 characters) gets 1 pt more leading: body 10 / 13 pt.
+- **One column (drafts, LaTeX only).** A measure of 140 mm, about 80 to 90 characters of body text, centred on the
+  page; full-width floats keep the 177.8 mm block.
 - **Fonts.** A Times design for text and maths (TeX Gyre Termes and newtxmath; Times New Roman), a Helvetica design
   for the title, headings, labels, captions, tables and running heads (TeX Gyre Heros; Arial), matching the Arial
   lettering of figure-style figures. Code in a Courier design (TeX Gyre Cursor; Courier New), so that both programs
@@ -51,8 +53,9 @@ The record of what this style decides and why. The settings themselves are in `l
   number in parentheses in a hanging indent.
 - **Floats (LaTeX).** Up to 90 % of a page for floats at the top, at least 7 % text, float pages at least 80 % full
   and filled from the top, so that a figure is rarely alone on a page in the middle of white space. `\raggedbottom`.
-- **Supplement.** Option `si` and the templates `*-si.dotx`: one column, S before every number, the label
-  "Supplementary Information" above the title.
+- **Supplement.** Option `si` and the templates `*-si.dotx`: one column across the text block, S before every
+  number, the label "Supplementary Information" above the title, no abstract or keywords; one rule closes the title
+  block.
 - **Distribution.** Projects copy the files pinned to a tag; each file names its version; `SHA256SUMS` lists the
   checksums of the five distributed files for each version.
 - **Versions.** Semantic versions with tags `vX.Y.Z`. A change that alters how an existing document looks is at
@@ -91,3 +94,6 @@ The record of what this style decides and why. The settings themselves are in `l
   details. The CSL file keeps its CC BY-SA 3.0 licence.
 - 2026-12-27: no summary or "Significance" box: a preprint does not need one. `\summarybox` and the Word
   styles Summary Box Title and Summary Box are removed.
+- 2026-12-27: the supplement as wide as the main text: one column of 177.8 mm instead of 140 mm, body 10 / 13 pt
+  for the long line; no abstract or keywords in the supplement. The draft option `onecolumn` keeps 140 mm. A Word
+  example of the supplement, exported by Word, beside the LaTeX one.

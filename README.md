@@ -6,8 +6,9 @@ sizes, spacing, headings, captions, tables and references. Figures drawn at thei
 
 ![Page 1 of the example in LaTeX (left) and in Word (right)](docs/latex-word.png)
 
-The examples, with dummy content: [LaTeX, two columns](latex/example/main.pdf),
-[LaTeX, supplementary information](latex/example/supplement.pdf) and [Word, exported to PDF](word/example.pdf).
+The examples, with dummy content: the main text in [LaTeX](latex/example/main.pdf) and in
+[Word, exported to PDF](word/example.pdf); the supplementary information in [LaTeX](latex/example/supplement.pdf)
+and in [Word, exported to PDF](word/example-si.pdf), compared in [`docs/latex-word-si.png`](docs/latex-word-si.png).
 
 ## Files
 
@@ -15,11 +16,11 @@ The examples, with dummy content: [LaTeX, two columns](latex/example/main.pdf),
 |---|---|
 | `latex/preprintstyle.cls` | the LaTeX class (pdfLaTeX) |
 | `word/preprint-style.dotx` | Word template, A4, two columns |
-| `word/preprint-style-si.dotx` | Word template, A4, one column, supplementary information |
+| `word/preprint-style-si.dotx` | Word template, A4, supplementary information: one column across the text block |
 | `word/preprint-style-letter.dotx`, `word/preprint-style-si-letter.dotx` | the same on US letter paper |
 | `word/preprint-style-acs.csl` | Zotero citation style "ACS (preprint-style)": references as in the LaTeX class |
 | `SHA256SUMS` | checksums of these six files for this version |
-| `latex/example/`, `word/example.docx` | the examples and their figures |
+| `latex/example/`, `word/example.docx`, `word/example-si.docx` | the examples and their figures |
 | `tools/` | generator and checker of the Word templates, checks of the LaTeX examples |
 
 ## Use in a project
@@ -54,13 +55,16 @@ The numbers are the same in LaTeX and Word.
 | text block | 177.8 x 249.1 mm (59 lines) | 177.8 x 232.1 mm (55 lines) |
 | margins: top, bottom, left and right | 23.0, 24.9, 16.1 and 16.1 mm | 23.0, 24.3, 19.05 and 19.05 mm |
 | two columns | 85 mm, gutter 7.8 mm | 85 mm, gutter 7.8 mm |
-| one column (supplement, drafts) | 140 mm, centred | 140 mm, centred |
+| supplement | one column of 177.8 mm, body 10 / 13 pt | the same |
+| one column (drafts, LaTeX only) | 140 mm, centred | 140 mm, centred |
 | running head, page number | baselines 14.5 mm from the top and 14 mm from the foot | the same |
 
 The text block is 7 in (177.8 mm), the widest ACS double-column figure. Single-column figures of ACS (84.7 mm),
 RSC (83 mm) and AIP (85 mm) fit the 85 mm column, and double-column figures of RSC (171 mm) and AIP (170 mm) fit
-the text block. In the one-column layout, full-width figures and tables (`figure*`, `table*`) take the whole
-177.8 mm block, so that a figure drawn for the full width of the main text keeps its size in the supplement.
+the text block. The supplement is as wide as the main text: one column across the 177.8 mm block, with 1 pt more
+leading (10 / 13 pt) for the long line, so that a figure drawn for the full width of the main text keeps its size.
+The draft option `onecolumn` keeps a measure of 140 mm; its full-width figures and tables (`figure*`, `table*`)
+take the whole block.
 
 ## Type
 
@@ -71,7 +75,7 @@ the text block. In the one-column layout, full-width figures and tables (`figure
 | title | TeX Gyre Heros bold | Arial bold | 17 / 20 pt |
 | authors | Heros | Arial | 10 / 13 pt |
 | affiliations, corresponding author | Heros | Arial | 8 / 10 pt |
-| labels (Abstract, Keywords, box title, article type) | Heros bold capitals, tracked 0.5 pt | Arial bold capitals, tracked 0.5 pt | 8 pt |
+| labels (Abstract, Keywords, article type) | Heros bold capitals, tracked 0.5 pt | Arial bold capitals, tracked 0.5 pt | 8 pt |
 | heading 1, 2, 3 | Heros bold, bold, italic | Arial bold, bold, italic | 11 / 13, 10 / 12, 10 / 12 pt |
 | captions, tables | Heros, label bold | Arial, label bold | 8 / 10 pt |
 | references | Termes | Times New Roman | 8 / 10 pt, ragged right |
@@ -107,9 +111,9 @@ both programs, because Word cannot colour them.
 
 | option | effect |
 |---|---|
-| `twocolumn` (default), `onecolumn` | two columns of 85 mm, or one of 140 mm |
+| `twocolumn` (default), `onecolumn` | two columns of 85 mm, or one of 140 mm (drafts) |
 | `a4paper` (default), `letterpaper` | paper size |
-| `si` | supplementary information: S before the numbers of sections, equations, figures, tables and pages, and a "Supplementary Information" label above the title |
+| `si` | supplementary information: one column across the 177.8 mm block, body 10 / 13 pt; S before the numbers of sections, equations, figures, tables and pages; a "Supplementary Information" label above the title; no abstract or keywords (a warning if given), so one rule closes the title block |
 | `lineno` | line numbers for review copies |
 | `final` | every `\ph{}` left in the text is an error, so the build fails |
 | `cleveref` | loads cleveref after hyperref (`\cref`, `\Cref`; "Figure 1", "Table 1", "Eq. (1)") |
@@ -158,8 +162,9 @@ pane; the important ones:
 **Sections.** The title block is a section of one column; a continuous section break follows, and the text runs
 in two columns. For a figure or table across both columns, insert a continuous section break before and after it
 (Layout, Breaks, Continuous) and set the section between them to one column (Layout, Columns, One). In the
-supplement template the text has one column of 140 mm; a full-width figure goes into a section between continuous
-breaks whose left and right margins are 16.1 mm (A4) or 19.05 mm (letter).
+supplement template the text has one column across the whole block, so a figure of any width goes in at its place;
+the title block has no abstract or keywords, and the bottom border of the Corresponding Author paragraph is the
+rule under it.
 
 **Running head.** Edit the header of the second page (double click it): short title at the left, authors at the
 right. The first page has no running head.
@@ -210,19 +215,20 @@ short journal name and lists all authors.
 ## Development
 
 ```sh
-pixi run dotx            # write the Word templates and word/example.docx
+pixi run dotx            # write the Word templates, word/example.docx and word/example-si.docx
 pixi run reproducible    # build again and compare: the same file, or the same XML parts
 pixi run check-dotx      # list every style with font, size and spacing, and the sections
 pixi run latex           # build the LaTeX examples (TeX Live on PATH)
 pixi run check-latex     # examples, option variants, the final option, embedded fonts
 pixi run -e figures figures   # draw the example figures with figure-style v0.3.0
-pixi run -e figures compare   # docs/latex-word.png
+pixi run -e figures compare   # docs/latex-word.png and docs/latex-word-si.png
 pixi run check-csl       # the Zotero style against the LaTeX references (pandoc)
 pixi run checksums       # write SHA256SUMS after a change to a distributed file
 ```
 
-`word/example.pdf` is exported by Microsoft Word for Mac:
-`osascript tools/word_to_pdf.applescript "$PWD/word/example.docx" "$PWD/word/example.pdf"`.
+`word/example.pdf` and `word/example-si.pdf` are exported by Microsoft Word for Mac:
+`osascript tools/word_to_pdf.applescript "$PWD/word/example.docx" "$PWD/word/example.pdf"`, and the same for
+`example-si`.
 The reasons behind the style, and what is still open, are in [`STYLE_GUIDE.md`](STYLE_GUIDE.md); changes in
 [`CHANGELOG.md`](CHANGELOG.md). Versions are semantic, with tags `vX.Y.Z`.
 

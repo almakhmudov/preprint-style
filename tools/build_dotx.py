@@ -33,7 +33,6 @@ def tw(mm: float) -> int:
 FULL = 10080  # 177.8 mm = 7 in: the text block, and a double-column figure
 GUTTER = tw(7.8)  # 442
 COLUMN = (FULL - GUTTER) // 2  # 4819 = 85 mm
-ONECOL = tw(140)  # 7937: measure of the one-column layout
 TOP = tw(23)
 HEADER_DIST = tw(10.65)  # header baseline 14.5 mm from the top, as in LaTeX (measured)
 FOOTER_DIST = tw(13.2)  # footer baseline 14 mm from the bottom, as in LaTeX (measured)
@@ -76,15 +75,20 @@ LETTER = Paper("letter", 12240, 15840, 55)
 class Variant:
     stem: str
     paper: Paper
-    si: bool  # supplementary information: one column, S numbers
+    si: bool  # supplementary information: one column across the 177.8 mm block, S numbers, 10/13, no abstract
 
     @property
     def body_width(self) -> int:
-        return ONECOL if self.si else FULL
+        return FULL
 
     @property
     def column(self) -> int:
-        return ONECOL if self.si else COLUMN
+        return FULL if self.si else COLUMN
+
+    @property
+    def leading(self) -> int:
+        """Leading of the body in points: 13 on the long line of the supplement, as in LaTeX."""
+        return 13 if self.si else 12
 
     def side_margin(self, width: int) -> tuple[int, int]:
         left = (self.paper.width - width) // 2
@@ -199,11 +203,11 @@ def styles_xml(v: Variant) -> str:
         '<w:lang w:val="en-GB" w:eastAsia="en-GB" w:bidi="ar-SA"/>',
         '<w14:ligatures w14:val="standard"/>',
         "</w:rPr></w:rPrDefault><w:pPrDefault><w:pPr>",
-        spacing(0, 0, 12),
+        spacing(0, 0, v.leading),
         "</w:pPr></w:pPrDefault></w:docDefaults>",
         # ---- defaults Word expects
         '<w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/><w:qFormat/>'
-        f'<w:pPr><w:widowControl/>{spacing(0, 0, 12)}<w:jc w:val="both"/></w:pPr>'
+        f'<w:pPr><w:widowControl/>{spacing(0, 0, v.leading)}<w:jc w:val="both"/></w:pPr>'
         f"<w:rPr>{fonts(SERIF)}{size(10)}</w:rPr></w:style>",
         '<w:style w:type="character" w:default="1" w:styleId="DefaultParagraphFont">'
         '<w:name w:val="Default Paragraph Font"/><w:uiPriority w:val="1"/><w:semiHidden/><w:unhideWhenUsed/></w:style>',
@@ -225,8 +229,11 @@ def styles_xml(v: Variant) -> str:
                f"{fonts(SANS)}{size(10)}", nxt="Affiliation"),
         pstyle("Affiliation", "Affiliation", f'<w:keepNext/>{spacing(0, 0, 10)}<w:jc w:val="left"/>',
                f"{fonts(SANS)}{size(8)}", nxt="Affiliation"),
-        pstyle("CorrespondingAuthor", "Corresponding Author", f'<w:keepNext/>{spacing(0, 9, 10)}<w:jc w:val="left"/>',
-               f"{fonts(SANS)}{size(8)}", nxt="Abstract"),
+        # the supplement has no abstract: the rule under the title block is the bottom border of this paragraph
+        pstyle("CorrespondingAuthor", "Corresponding Author",
+               (f'<w:keepNext/><w:pBdr>{border("bottom", RULE, 4, 9)}</w:pBdr>{spacing(0, 14, 10)}' if v.si
+                else f'<w:keepNext/>{spacing(0, 9, 10)}') + '<w:jc w:val="left"/>',
+               f"{fonts(SANS)}{size(8)}", nxt="FirstParagraph" if v.si else "Abstract"),
         pstyle("Abstract", "Abstract",
                f'<w:pBdr>{border("top", RULE, 4, 7)}</w:pBdr>{spacing(0, 4, 12)}'
                f'<w:ind w:left="{LABEL}" w:hanging="{LABEL}"/><w:jc w:val="both"/>',
@@ -416,10 +423,9 @@ def footer_xml(v: Variant) -> str:
 
 
 # ------------------------------------------------------------------ sections
-def sect_pr(v: Variant, cols: int = 1, full: bool = False, first: bool = False, continuous: bool = False) -> str:
-    """Section properties. full: margins of the 177.8 mm block (full-width figures in the one-column layout)."""
-    width = FULL if (full or not v.si) else ONECOL
-    left, right = v.side_margin(width)
+def sect_pr(v: Variant, cols: int = 1, first: bool = False, continuous: bool = False) -> str:
+    """Section properties: the 177.8 mm block, in one or two columns."""
+    left, right = v.side_margin(FULL)
     refs = '<w:headerReference w:type="default" r:id="rIdHeader"/><w:footerReference w:type="default" r:id="rIdFooter"/>'
     if first:
         refs += '<w:headerReference w:type="first" r:id="rIdHeaderFirst"/><w:footerReference w:type="first" r:id="rIdFooter"/>'
@@ -451,11 +457,13 @@ def sup(text: str) -> str:
 
 
 def title_block(v: Variant, *, kind: str, title: str, authors: str, affiliations: list[str],
-                corresponding: str, abstract: str, keywords: str | None) -> list[str]:
+                corresponding: str, abstract: str = "", keywords: str | None = None) -> list[str]:
     """Paragraphs of the title block; the last one carries the section break when the body has two columns."""
     out = [para("ArticleType", run(kind)), para("Title", run(title)), para("Author", authors)]
     out += [para("Affiliation", a) for a in affiliations]
     out.append(para("CorrespondingAuthor", corresponding))
+    if v.si:  # no abstract or keywords in the supplement
+        return out
     out.append(labelled("Abstract", "Abstract", abstract))
     if keywords is not None:
         out.append(labelled("Keywords", "Keywords", keywords))
