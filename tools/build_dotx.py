@@ -266,9 +266,8 @@ def styles_xml(v: Variant) -> str:
                f'<w:keepNext/><w:keepLines/>{spacing(12, 4, 14)}<w:jc w:val="left"/><w:outlineLvl w:val="0"/>',
                f"{fonts(SANS)}<w:b/><w:bCs/>{size(12)}", nxt="FirstParagraph"),
         # ---- figures, captions, tables, equations
-        # in the supplement a figure narrower than the block stands flush left, its caption as wide as it
-        pstyle("Figure", "Figure", f'<w:keepNext/>{spacing(0, 0)}<w:jc w:val="{"left" if v.si else "center"}"/>',
-               nxt="caption"),
+        # centred; in the supplement a narrower figure has its caption indented on both sides to its width
+        pstyle("Figure", "Figure", f'<w:keepNext/>{spacing(0, 0)}<w:jc w:val="center"/>', nxt="caption"),
         pstyle("caption", "caption", f'{spacing(6, 4, 10)}<w:jc w:val="both"/>',
                f"{fonts(SANS)}{size(8)}", nxt="FirstParagraph", extra='<w:uiPriority w:val="35"/><w:unhideWhenUsed/>'),
         # a caption above a table: the caption kept on the page of the table below it

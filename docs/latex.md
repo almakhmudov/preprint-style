@@ -48,11 +48,13 @@ Supporting Information, Author contributions, Conflicts of interest, Funding, Da
 ## Supplementary information
 
 With the option `si` the text runs in one column across the whole 177.8 mm block, so a figure drawn for the full
-width of the main text keeps its size. Set a narrower figure or table flush left, with its caption as wide as the
-float, through `\captionbox` of the caption package:
+width of the main text keeps its size. Centre a narrower figure or table, with its caption as wide as the float,
+through `\captionbox` of the caption package. A caption of one line is centred; a longer one is justified to the
+width of the float, with its last line flush left:
 
 ```latex
 \begin{figure}[htb]
+  \centering
   \captionbox{Caption of the figure.\label{fig:s2}}{\includegraphics{figures/column}}
 \end{figure}
 ```

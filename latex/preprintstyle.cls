@@ -154,6 +154,8 @@
 \captionsetup{font={sf,pps@eight}, labelfont={bf}, labelsep=period,
   justification=justified, singlelinecheck=false, skip=6pt}
 \captionsetup[table]{position=top, skip=4pt}
+% supplement: narrow floats are centred, and a caption of one line is centred under its float
+\ifpps@si \captionsetup{singlelinecheck=true} \fi
 % table text 8/10 sans (set after LaTeX resets the font of each float)
 \def\pps@tabletype{table}
 \g@addto@macro\@floatboxreset{\ifx\@captype\pps@tabletype\sffamily\pps@eight\fi}

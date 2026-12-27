@@ -137,8 +137,8 @@ def png_size(data: bytes) -> tuple[int, int]:
 
 
 def figure(name: str, number: int, caption: list[str], prefix: str = "", narrow: bool = False) -> list[str]:
-    """A figure at its printed size (drawn at 600 dpi) and its caption; narrow (supplement): the caption ends where
-    the figure ends."""
+    """A figure at its printed size (drawn at 600 dpi) and its caption; narrow (supplement): the figure is centred and
+    its caption indented on both sides to the width of the figure."""
     data = (FIGURES / f"{name}.png").read_bytes()
     MEDIA[f"{name}.png"] = data
     rid = f"rIdImage{len(MEDIA)}"
@@ -159,8 +159,8 @@ def figure(name: str, number: int, caption: list[str], prefix: str = "", narrow:
     label = t(f"Figure {prefix}", LABEL) + seq("Figure", number, LABEL) + t(". ", LABEL)
     caption_p = p("caption", label, *caption)
     if narrow:
-        indent = b.FULL - round(cx / 635)  # EMU to twips
-        caption_p = caption_p.replace('"caption"/>', f'"caption"/><w:ind w:right="{indent}"/>', 1)
+        indent = (b.FULL - round(cx / 635)) // 2  # EMU to twips
+        caption_p = caption_p.replace('"caption"/>', f'"caption"/><w:ind w:left="{indent}" w:right="{indent}"/>', 1)
     return [p("Figure", drawing), caption_p]
 
 
@@ -176,9 +176,9 @@ FLUSH = ('<w:tcMar><w:left w:w="0" w:type="dxa"/></w:tcMar>', '<w:tcMar><w:right
 
 
 def table(columns: list[tuple[int, str]], rows: list[list[str]], narrow: bool = False) -> str:
-    """A booktabs table: across the text block, or (narrow) flush left at the width of its columns."""
+    """A booktabs table: across the text block, or (narrow) centred at the width of its columns."""
     grid = "".join(f'<w:gridCol w:w="{w}"/>' for w, _ in columns)
-    width = (f'<w:tblW w:w="{sum(w for w, _ in columns)}" w:type="dxa"/><w:jc w:val="left"/>' if narrow
+    width = (f'<w:tblW w:w="{sum(w for w, _ in columns)}" w:type="dxa"/><w:jc w:val="center"/>' if narrow
              else '<w:tblW w:w="5000" w:type="pct"/>')
     out = [
         f'<w:tbl><w:tblPr><w:tblStyle w:val="Booktabs"/>{width}'
@@ -205,10 +205,11 @@ def break_paragraph(sect: str, before: int = 0) -> str:
 
 
 def table_caption(number: int, text: str, prefix: str = "", width: int | None = None) -> str:
-    """The caption above a table; width (twips): the caption ends where the narrower table ends."""
+    """The caption above a table; width (twips): indented on both sides to the width of the narrower, centred table."""
     out = p("TableCaption", t(f"Table {prefix}", LABEL), seq("Table", number, LABEL), t(". ", LABEL), t(text))
     if width is not None:
-        out = out.replace('"TableCaption"/>', f'"TableCaption"/><w:ind w:right="{b.FULL - width}"/>', 1)
+        indent = (b.FULL - width) // 2
+        out = out.replace('"TableCaption"/>', f'"TableCaption"/><w:ind w:left="{indent}" w:right="{indent}"/>', 1)
     return out
 
 

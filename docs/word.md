@@ -37,9 +37,10 @@ the text to leave it empty.
 and the text runs in two columns. For a figure or table across both columns, insert a continuous section break
 before and after it (Layout, Breaks, Continuous) and set the section between them to one column.
 
-**Supplement.** The text has one column across the whole block. A figure stands flush left. For a figure or table
-narrower than the block, set the right indent of its caption (Format, Paragraph) so that the caption ends where the
-figure or table ends, and align the table left.
+**Supplement.** The text has one column across the whole block. A figure is centred. For a figure or table
+narrower than the block, centre the table and give its caption a left and a right indent (Format, Paragraph) of half
+the difference between the block and the float, so that the caption is as wide as the float and stands under or
+above it. A caption of one line: set it centred.
 
 **Running head.** Edit the header of the second page: short title at the left, authors at the right. The first page
 has no running head.

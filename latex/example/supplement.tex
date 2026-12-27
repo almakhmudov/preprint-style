@@ -35,6 +35,7 @@ headings, captions and tables are those of the main text; only the body is large
 because a long line is easier to follow in larger type with more space between the lines.
 
 \begin{table}[htb]
+  \centering
   \captionbox{Residuals of the fit of \cref{eq:si-model} for three noise levels.\label{tab:si}}{%
   \begin{tabular}{l S[table-format=1.3] S[table-format=1.3] S[table-format=2]}
     \toprule
@@ -50,7 +51,7 @@ because a long line is easier to follow in larger type with more space between t
 \section{Additional figures}
 
 A figure drawn for the full width of the main text, such as \cref{fig:si-wide}, fills the text block; one drawn for a
-column of the main text, \qty{84.7}{mm} wide, is set flush left with a caption as wide as the figure, as
+column of the main text, \qty{84.7}{mm} wide, is centred with a caption as wide as the figure, as
 \cref{fig:si-column} shows. Both go in at their printed size.
 
 \begin{figure}[htb]
@@ -63,7 +64,8 @@ column of the main text, \qty{84.7}{mm} wide, is set flush left with a caption a
 \end{figure}
 
 \begin{figure}[htb]
-  \captionbox{The figure of one column from the main text, \qty{84.7}{mm} wide, flush left in the text block,
+  \centering
+  \captionbox{The figure of one column from the main text, \qty{84.7}{mm} wide, centred in the text block,
   with its caption at the width of the figure.\label{fig:si-column}}{\includegraphics{figures/column}}
 \end{figure}
 

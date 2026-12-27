@@ -103,7 +103,7 @@ def body() -> str:
     out.append(p("FirstParagraph",
         t("A figure drawn for the full width of the main text, such as Figure S1, fills the text block; one drawn "
           "for a column of the main text, "), qty("84.7", "mm"),
-        t(" wide, is set flush left with a caption as wide as the figure, as Figure S2 shows. Both go in at their "
+        t(" wide, is centred with a caption as wide as the figure, as Figure S2 shows. Both go in at their "
           "printed size.")))
     out += spaced(ex.figure("fullwidth", 1, [
         t("Three kinds of panel across the full width of "), qty("177.8", "mm"), t(". (a)\u00a0Histogram of 4000 "
@@ -111,7 +111,7 @@ def body() -> str:
           "(c)\u00a0A signed field on the diverging colour map, with limits symmetric about zero.")], prefix="S"))
     out += spaced(ex.figure("column", 2, [
         t("The figure of one column from the main text, "), qty("84.7", "mm"),
-        t(" wide, flush left in the text block, with its caption at the width of the figure.")],
+        t(" wide, centred in the text block, with its caption at the width of the figure.")],
         prefix="S", narrow=True), before=False, after=False)
 
     out.append(p("Heading1", t("Additional notes")))

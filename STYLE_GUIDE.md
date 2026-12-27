@@ -23,8 +23,9 @@ The record of what this style decides and why. The settings themselves are in `l
 - **Supplement.** One column across the 177.8 mm block, as wide as the main text, so that a full-width figure has
   the same size in both; S before every number; the label "Supplementary Information" above the title; no abstract
   or keywords. The body is 11 / 14 pt, which gives 111 to 121 characters in a full line of the example: still long,
-  but readable with the extra leading. Figures and tables narrower than the block stand flush left with a caption as
-  wide as they are, so that caption and float share their edges.
+  but readable with the extra leading. Figures and tables narrower than the block are centred with a caption as wide
+  as they are, so that caption and float share their edges; a caption of one line is centred, a longer one justified
+  with its last line flush left.
 - **Fonts.** A Times design for text and maths (TeX Gyre Termes and newtxmath; Times New Roman), a Helvetica design
   for the title, headings, labels, captions, tables and running heads (TeX Gyre Heros; Arial), matching the Arial
   lettering of figure-style figures; code in a Courier design (TeX Gyre Cursor; Courier New). pdfLaTeX, so that the
@@ -117,3 +118,5 @@ The record of what this style decides and why. The settings themselves are in `l
   that moved full-width floats into the margin), the letter-paper Word templates (LaTeX keeps `letterpaper`), and
   the `cleveref` option (cleveref is always loaded). The option `final` is renamed `noplaceholders`, because
   `final` is a standard LaTeX option. A check that every word of the example PDFs lies inside the text block.
+- 2026-12-27, for version 0.1.1: narrow floats in the supplement centred, with captions as wide as the float and
+  centred with it (a caption of one line centred, a longer one justified); supersedes "flush left" above.
