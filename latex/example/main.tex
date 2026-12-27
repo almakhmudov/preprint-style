@@ -1,13 +1,16 @@
 % main.tex -- example of preprint-style v0.1.0 (two columns, A4). Dummy content.
 % Build: latexmk -pdf main.tex
-\documentclass[cleveref]{preprintstyle}  % options: onecolumn, letterpaper, si, lineno, final, cleveref
+\documentclass{preprintstyle}  % options: letterpaper, si, lineno, noplaceholders
 
 \title{A two-column preprint set with preprint-style: page, type and references}
 \runningtitle{A two-column preprint set with preprint-style}
 \runningauthor{Example et al.}
-\articletype{Preprint}
+\version{1}
+\date{27 December 2026}
+\preprintnotice{This preprint has not been peer reviewed. Licence: CC BY 4.0.}
 
 \author[1,2]{Ada Example}
+\orcid{0000-0002-1825-0097}
 \author[2,*]{Ben Sample}
 \author[1]{Cleo Placeholder}
 \affiliation[1]{Department of Examples, Example University, 1000 Example City, Country}
@@ -65,7 +68,7 @@ A list is set without extra space between items:
   \item and the last item.
 \end{itemize}
 Text that is still missing is marked as a placeholder: the sample size is \ph{N = ?}. The class option
-\verb|final| turns every placeholder into an error, so that a final version cannot be built with one left.
+\verb|noplaceholders| turns every placeholder into an error, so that no version is built with one left.
 
 \section{Results}
 \Cref{fig:column} shows the decay of three oscillators, \cref{tab:wide} the values used, and
@@ -100,14 +103,26 @@ The FAIR principles ask that data be findable, accessible, interoperable and reu
 figures of this example are drawn by a script that is kept with the document.
 
 \section{Conclusions}
-The class and the Word template give one look for preprints, supplements and drafts. Their files carry the version
+The class and the Word template give one look for preprints and their supplements. Their files carry the version
 of the style, and a project keeps a copy of the files pinned to one version.
 
-\section*{Acknowledgements}
-Acknowledgements are an unnumbered section, as are the statements on data availability and on conflicts of interest.
+\section*{Supporting Information}
+The supplementary information gives the fit of the model, its residuals and two further figures.
+
+\section*{Author contributions}
+A.E.\ and C.P.\ drew the figures; B.S.\ wrote the text. All authors read and approved the manuscript.
+
+\section*{Conflicts of interest}
+There are no conflicts to declare.
+
+\section*{Funding}
+This example received no specific funding.
 
 \section*{Data availability}
 The figures are drawn by the script \texttt{make\_figures.py} in the folder \texttt{figures}.
+
+\section*{Acknowledgements}
+The statements after the conclusions are unnumbered sections, in this order.
 
 \bibliography{example}
 

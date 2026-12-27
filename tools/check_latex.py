@@ -5,10 +5,12 @@
 1. latexmk builds latex/example/main.tex and supplement.tex: no errors, no undefined references or citations, no
    overfull box wider than 1 pt.
 2. pdffonts: every font is embedded and is a TeX Gyre, newtx or Arial/Liberation font (the last from the figures).
-3. main.tex builds with each of onecolumn, letterpaper, lineno, si and letterpaper+onecolumn.
-4. main.tex with the option final, which has one \\ph{}, fails with the placeholder error.
+3. tools/check_bbox.py: every word of both PDFs lies inside the 177.8 mm text block.
+4. main.tex builds with each of letterpaper, lineno, si and letterpaper+si; all but lineno pass the same box check.
+5. main.tex with the option noplaceholders, which has one \\ph{}, fails with the placeholder error.
 
-Needs latexmk and pdflatex (TeX Live 2024 or newer) and pdffonts (poppler) on PATH.
+Needs latexmk and pdflatex (LaTeX 2023-11-01 or newer: TeX Live 2024, or TeX Live 2023 updated) and pdftotext and
+pdffonts (poppler) on PATH.
 """
 
 from __future__ import annotations
@@ -20,10 +22,13 @@ import sys
 import tempfile
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from check_bbox import outside  # noqa: E402
+
 ROOT = Path(__file__).resolve().parent.parent
 EXAMPLE = ROOT / "latex" / "example"
 FONT_OK = re.compile(r"TeXGyre|NewTX|txsys|txmia|txexs|txex|ntx|Arial|LiberationSans")
-VARIANTS = ["onecolumn", "letterpaper", "lineno", "si", "letterpaper,onecolumn"]
+VARIANTS = ["letterpaper", "lineno", "si", "letterpaper,si"]
 
 
 def latexmk(folder: Path, name: str) -> subprocess.CompletedProcess[str]:
@@ -58,7 +63,8 @@ def main() -> int:
         result = latexmk(EXAMPLE, name)
         log = (EXAMPLE / f"{name}.log").read_text(errors="replace")
         problems = log_problems(log) if result.returncode == 0 else [f"latexmk exit {result.returncode}"]
-        problems += fonts(EXAMPLE / f"{name}.pdf") if (EXAMPLE / f"{name}.pdf").exists() else []
+        if (EXAMPLE / f"{name}.pdf").exists():
+            problems += fonts(EXAMPLE / f"{name}.pdf") + outside(EXAMPLE / f"{name}.pdf")
         print(f"{name}.tex: {'ok' if not problems else '; '.join(problems)}")
         failures += [f"{name}: {p}" for p in problems]
 
@@ -69,22 +75,23 @@ def main() -> int:
                                                                                    "*.fdb_latexmk", "*.bbl", "*.blg"))
         shutil.copy(ROOT / "latex" / "preprintstyle.cls", work / "preprintstyle.cls")
         folder = work / "example"
-        for options in [*VARIANTS, "final"]:
+        for options in [*VARIANTS, "noplaceholders"]:
             stem = "v_" + options.replace(",", "_")
-            text = source.replace(r"\documentclass[cleveref]{preprintstyle}",
-                                  rf"\documentclass[cleveref,{options}]{{preprintstyle}}")
+            text = source.replace(r"\documentclass{preprintstyle}", rf"\documentclass[{options}]{{preprintstyle}}")
             if text == source:
                 sys.exit("main.tex: \\documentclass line not found")
             (folder / f"{stem}.tex").write_text(text)
             result = latexmk(folder, stem)
             log = (folder / f"{stem}.log").read_text(errors="replace")
-            if options == "final":
-                ok = result.returncode != 0 and "Placeholder left in a final version" in log
-                print(f"option final: {'fails as intended' if ok else 'DID NOT FAIL'}")
+            if options == "noplaceholders":
+                ok = result.returncode != 0 and "Placeholder left with the option noplaceholders" in log
+                print(f"option noplaceholders: {'fails as intended' if ok else 'DID NOT FAIL'}")
                 if not ok:
-                    failures.append("final did not fail on \\ph{}")
+                    failures.append("noplaceholders did not fail on \\ph{}")
                 continue
             problems = log_problems(log) if result.returncode == 0 else [f"latexmk exit {result.returncode}"]
+            if result.returncode == 0 and options != "lineno":
+                problems += outside(folder / f"{stem}.pdf")
             print(f"option {options}: {'ok' if not problems else '; '.join(problems)}")
             failures += [f"{options}: {p}" for p in problems]
 

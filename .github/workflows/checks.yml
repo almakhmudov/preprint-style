@@ -8,7 +8,7 @@ permissions:
   contents: read
 
 jobs:
-  # LaTeX examples, option variants, the final-option failure and the embedded fonts
+  # LaTeX examples, option variants, the noplaceholders failure, the embedded fonts, words inside the text block
   latex:
     runs-on: ubuntu-latest
     steps:
@@ -19,6 +19,7 @@ jobs:
             texlive-fonts-recommended texlive-fonts-extra tex-gyre texlive-science \
             poppler-utils pandoc
       - run: python3 tools/check_latex.py
+      - run: python3 tools/check_bbox.py
       - run: python3 tools/check_csl.py
 
   # Word templates and example: rebuild gives the same XML parts; styles and sections; checksums

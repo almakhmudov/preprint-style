@@ -1,16 +1,19 @@
 % supplement.tex -- example of preprint-style v0.1.0 with the option si. Dummy content.
 % Build: latexmk -pdf supplement.tex
-\documentclass[si,cleveref]{preprintstyle}
+\documentclass[si]{preprintstyle}
 
 \title{A two-column preprint set with preprint-style: page, type and references}
 \runningtitle{A two-column preprint set with preprint-style}
 
 \author[1,2]{Ada Example}
+\orcid{0000-0002-1825-0097}
 \author[2,*]{Ben Sample}
 \author[1]{Cleo Placeholder}
 \affiliation[1]{Department of Examples, Example University, 1000 Example City, Country}
 \affiliation[2]{Institute of Samples, Sample Institute, 2000 Sample Town, Country}
 \email{ben.sample@example.org}
+\version{1}
+\date{27 December 2026}
 
 \begin{document}
 \maketitle
@@ -28,13 +31,11 @@ with two further examples in \cref{fig:si-wide}.\cite{virtanen2020}
 \subsection{Text in one column}
 The supplementary information is set in one column across the whole text block of \qty{177.8}{mm}, as wide as the
 main text, and has no abstract. Sections, equations, figures, tables and pages are numbered with the prefix S. The
-type sizes, headings, captions and tables are those of the main text; only the leading of the body is \qty{1}{pt}
-larger, \qty{10}{pt} on \qty{13}{pt}, because a long line is easier to follow with more space between the lines.
+headings, captions and tables are those of the main text; only the body is larger, \qty{11}{pt} on \qty{14}{pt},
+because a long line is easier to follow in larger type with more space between the lines.
 
 \begin{table}[htb]
-  \caption{Residuals of the fit of \cref{eq:si-model} for three noise levels.}
-  \label{tab:si}
-  \centering
+  \captionbox{Residuals of the fit of \cref{eq:si-model} for three noise levels.\label{tab:si}}{%
   \begin{tabular}{l S[table-format=1.3] S[table-format=1.3] S[table-format=2]}
     \toprule
     Noise & {Mean / \unit{mm}} & {RMS / \unit{mm}} & {Samples} \\
@@ -43,14 +44,14 @@ larger, \qty{10}{pt} on \qty{13}{pt}, because a long line is easier to follow wi
     Medium & 0.004 & 0.039 & 20 \\
     High & 0.010 & 0.098 & 20 \\
     \bottomrule
-  \end{tabular}
+  \end{tabular}}
 \end{table}
 
 \section{Additional figures}
 
 A figure drawn for the full width of the main text, such as \cref{fig:si-wide}, fills the text block; one drawn for a
-column of the main text, \qty{84.7}{mm} wide, is centred, as \cref{fig:si-column} shows. Both go in at their
-printed size.
+column of the main text, \qty{84.7}{mm} wide, is set flush left with a caption as wide as the figure, as
+\cref{fig:si-column} shows. Both go in at their printed size.
 
 \begin{figure}[htb]
   \centering
@@ -62,10 +63,8 @@ printed size.
 \end{figure}
 
 \begin{figure}[htb]
-  \centering
-  \includegraphics{figures/column}
-  \caption{The figure of one column from the main text, \qty{84.7}{mm} wide, centred in the text block.}
-  \label{fig:si-column}
+  \captionbox{The figure of one column from the main text, \qty{84.7}{mm} wide, flush left in the text block,
+  with its caption at the width of the figure.\label{fig:si-column}}{\includegraphics{figures/column}}
 \end{figure}
 
 \section{Additional notes}
