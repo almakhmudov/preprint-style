@@ -17,6 +17,9 @@ identifiers:
     value: 10.5281/zenodo.25699082
     description: "All versions; resolves to the latest one"
   - type: doi
+    value: 10.5281/zenodo.25699438
+    description: "Version 0.1.1"
+  - type: doi
     value: 10.5281/zenodo.25699083
     description: "Version 0.1.0"
 license: MIT

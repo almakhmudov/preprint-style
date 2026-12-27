@@ -66,14 +66,15 @@ and apply the styles from the Styles pane. Install `preprint-style-acs.csl` in Z
 
 ## How to cite
 
-Cite the version you used, with its own DOI. For version 0.1.0:
+Cite the version you used, with its own DOI. For version 0.1.1:
 
-> Makhmudov, A. (2026). *preprint-style* (Version v0.1.0) [Computer software]. Zenodo.
-> https://doi.org/10.5281/zenodo.25699083
+> Makhmudov, A. (2026). *preprint-style* (Version v0.1.1) [Computer software]. Zenodo.
+> https://doi.org/10.5281/zenodo.25699438
 
 | version | DOI |
 |---|---|
 | all versions (resolves to the latest) | [10.5281/zenodo.25699082](https://doi.org/10.5281/zenodo.25699082) |
+| 0.1.1 | [10.5281/zenodo.25699438](https://doi.org/10.5281/zenodo.25699438) |
 | 0.1.0 | [10.5281/zenodo.25699083](https://doi.org/10.5281/zenodo.25699083) |
 
 "Cite this repository" on GitHub reads [`CITATION.cff`](CITATION.cff) and gives the DOI of all versions.
