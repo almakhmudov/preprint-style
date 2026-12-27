@@ -19,8 +19,6 @@ DISTRIBUTED = [
     "latex/preprintstyle.cls",
     "word/preprint-style.dotx",
     "word/preprint-style-si.dotx",
-    "word/preprint-style-letter.dotx",
-    "word/preprint-style-si-letter.dotx",
     "word/preprint-style-acs.csl",
 ]
 

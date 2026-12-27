@@ -71,9 +71,16 @@ def tab() -> str:
     return "<w:r><w:tab/></w:r>"
 
 
-def seq(name: str, value: int, prefix: str = "") -> str:
-    pre = t(prefix) if prefix else ""
-    return f'{pre}<w:fldSimple w:instr=" SEQ {name} \\* ARABIC "><w:r><w:t>{value}</w:t></w:r></w:fldSimple>'
+def seq(name: str, value: int, rpr: str = "") -> str:
+    """A SEQ field; \\* MERGEFORMAT keeps the formatting of the number (bold in a caption label) when Word updates it."""
+    props = f"<w:rPr>{rpr}</w:rPr>" if rpr else ""
+    return (f'<w:r>{props}<w:fldChar w:fldCharType="begin"/></w:r>'
+            f'<w:r>{props}<w:instrText xml:space="preserve"> SEQ {name} \\* ARABIC \\* MERGEFORMAT </w:instrText></w:r>'
+            f'<w:r>{props}<w:fldChar w:fldCharType="separate"/></w:r><w:r>{props}<w:t>{value}</w:t></w:r>'
+            f'<w:r>{props}<w:fldChar w:fldCharType="end"/></w:r>')
+
+
+LABEL = '<w:rStyle w:val="CaptionLabel"/>'
 
 
 def qty(number: str, unit: str) -> str:
@@ -129,7 +136,9 @@ def png_size(data: bytes) -> tuple[int, int]:
     return width, height
 
 
-def figure(name: str, number: int, caption: list[str], prefix: str = "") -> list[str]:
+def figure(name: str, number: int, caption: list[str], prefix: str = "", narrow: bool = False) -> list[str]:
+    """A figure at its printed size (drawn at 600 dpi) and its caption; narrow (supplement): the caption ends where
+    the figure ends."""
     data = (FIGURES / f"{name}.png").read_bytes()
     MEDIA[f"{name}.png"] = data
     rid = f"rIdImage{len(MEDIA)}"
@@ -147,10 +156,12 @@ def figure(name: str, number: int, caption: list[str], prefix: str = "") -> list
         '<a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic>'
         "</wp:inline></w:drawing></w:r>"
     )
-    label = f'<w:r><w:rPr><w:rStyle w:val="CaptionLabel"/></w:rPr><w:t xml:space="preserve">Figure {prefix}</w:t></w:r>'
-    number_field = seq("Figure", number).replace("<w:r><w:t>", '<w:r><w:rPr><w:rStyle w:val="CaptionLabel"/></w:rPr><w:t>')
-    dot = '<w:r><w:rPr><w:rStyle w:val="CaptionLabel"/></w:rPr><w:t xml:space="preserve">. </w:t></w:r>'
-    return [p("Figure", drawing), p("caption", label, number_field, dot, *caption)]
+    label = t(f"Figure {prefix}", LABEL) + seq("Figure", number, LABEL) + t(". ", LABEL)
+    caption_p = p("caption", label, *caption)
+    if narrow:
+        indent = b.FULL - round(cx / 635)  # EMU to twips
+        caption_p = caption_p.replace('"caption"/>', f'"caption"/><w:ind w:right="{indent}"/>', 1)
+    return [p("Figure", drawing), caption_p]
 
 
 def cell(text: str, width: int, align: str = "left", margin: str = "") -> str:
@@ -164,10 +175,10 @@ def cell(text: str, width: int, align: str = "left", margin: str = "") -> str:
 FLUSH = ('<w:tcMar><w:left w:w="0" w:type="dxa"/></w:tcMar>', '<w:tcMar><w:right w:w="0" w:type="dxa"/></w:tcMar>')
 
 
-def table(columns: list[tuple[int, str]], rows: list[list[str]], centred: bool = False) -> str:
-    """A booktabs table: across the text block, or (centred) at the width of its columns."""
+def table(columns: list[tuple[int, str]], rows: list[list[str]], narrow: bool = False) -> str:
+    """A booktabs table: across the text block, or (narrow) flush left at the width of its columns."""
     grid = "".join(f'<w:gridCol w:w="{w}"/>' for w, _ in columns)
-    width = (f'<w:tblW w:w="{sum(w for w, _ in columns)}" w:type="dxa"/><w:jc w:val="center"/>' if centred
+    width = (f'<w:tblW w:w="{sum(w for w, _ in columns)}" w:type="dxa"/><w:jc w:val="left"/>' if narrow
              else '<w:tblW w:w="5000" w:type="pct"/>')
     out = [
         f'<w:tbl><w:tblPr><w:tblStyle w:val="Booktabs"/>{width}'
@@ -193,10 +204,22 @@ def break_paragraph(sect: str, before: int = 0) -> str:
             '</w:pPr></w:p>')
 
 
-def table_caption(number: int, text: str, prefix: str = "") -> str:
-    lab = '<w:rStyle w:val="CaptionLabel"/>'
-    return p("TableCaption", t(f"Table {prefix}", lab),
-             seq("Table", number).replace("<w:r><w:t>", f'<w:r><w:rPr>{lab}</w:rPr><w:t>'), t(". ", lab), t(text))
+def table_caption(number: int, text: str, prefix: str = "", width: int | None = None) -> str:
+    """The caption above a table; width (twips): the caption ends where the narrower table ends."""
+    out = p("TableCaption", t(f"Table {prefix}", LABEL), seq("Table", number, LABEL), t(". ", LABEL), t(text))
+    if width is not None:
+        out = out.replace('"TableCaption"/>', f'"TableCaption"/><w:ind w:right="{b.FULL - width}"/>', 1)
+    return out
+
+
+def orcid(identifier: str) -> str:
+    rid = f"rIdLink{len(LINKS) + 1}"
+    LINKS.append((rid, "hyperlink", f"https://orcid.org/{identifier}", "External"))
+    return b.orcid(identifier, rid)
+
+
+AUTHORS = "Ada Example, Ben Sample, Cleo Placeholder"
+DATELINE = "Version 1, 27 December 2026"
 
 
 def ref(n: int, authors: str, title: str, journal: str, year: str, vol: str, pages: str, doi: str) -> str:
@@ -209,11 +232,11 @@ def ref(n: int, authors: str, title: str, journal: str, year: str, vol: str, pag
 def body() -> str:
     out: list[str] = []
     authors = (
-        t("Ada Example") + b.sup("1,2") + t(", Ben Sample") + b.sup("2,*") + t(" and Cleo Placeholder") + b.sup("1")
+        t("Ada Example") + b.sup("1,2") + orcid("0000-0002-1825-0097") + t(", Ben Sample") + b.sup("2,*")
+        + t(" and Cleo Placeholder") + b.sup("1")
     )
     head = b.title_block(
         V,
-        kind="Preprint",
         title="A two-column preprint set with preprint-style: page, type and references",
         authors=authors,
         affiliations=[
@@ -222,6 +245,7 @@ def body() -> str:
         ],
         corresponding=b.sup("*") + t("Corresponding author: ")
         + link("mailto:ben.sample@example.org", "ben.sample@example.org"),
+        dateline=t(DATELINE),
         abstract=t(
             "This document shows every element of the preprint-style class with dummy content: the title block, an "
             "abstract and keywords that span the full width, numbered headings on three levels, a figure of one "
@@ -275,8 +299,8 @@ def body() -> str:
     out.append(p("ListBullet", t("a second item, long enough to run over to a second line of the column, which hangs;")))
     out.append(p("ListBullet", t("and the last item.")))
     out.append(p("FirstParagraph", t("Text that is still missing is marked as a placeholder: the sample size is "),
-                 styled("Placeholder", "N = ?"), t(". The class option "), code("final"),
-                 t(" turns every placeholder into an error, so that a final version cannot be built with one left.")))
+                 styled("Placeholder", "N = ?"), t(". The class option "), code("noplaceholders"),
+                 t(" turns every placeholder into an error, so that no version is built with one left.")))
 
     out.append(p("Heading1", t("Results")))
     out.append(p("FirstParagraph", t("Figure 1 shows the decay of three oscillators, Table 1 the values used, and "
@@ -307,14 +331,22 @@ def body() -> str:
 
     out.append(p("Heading1", t("Conclusions")))
     out.append(p("FirstParagraph", t(
-        "The class and the Word template give one look for preprints, supplements and drafts. Their files carry the "
+        "The class and the Word template give one look for preprints and their supplements. Their files carry the "
         "version of the style, and a project keeps a copy of the files pinned to one version.")))
-    out.append(p("HeadingUnnumbered", t("Acknowledgements")))
-    out.append(p("FirstParagraph", t("Acknowledgements are an unnumbered section, as are the statements on data "
-                                     "availability and on conflicts of interest.")))
-    out.append(p("HeadingUnnumbered", t("Data availability")))
-    out.append(p("FirstParagraph", t("The figures are drawn by the script "), code("make_figures.py"),
-                 t(" in the folder "), code("figures"), t(".")))
+    back = [
+        ("Supporting Information", [t("The supplementary information gives the fit of the model, its residuals and "
+                                      "two further figures.")]),
+        ("Author contributions", [t("A.E. and C.P. drew the figures; B.S. wrote the text. All authors read and "
+                                    "approved the manuscript.")]),
+        ("Conflicts of interest", [t("There are no conflicts to declare.")]),
+        ("Funding", [t("This example received no specific funding.")]),
+        ("Data availability", [t("The figures are drawn by the script "), code("make_figures.py"),
+                               t(" in the folder "), code("figures"), t(".")]),
+        ("Acknowledgements", [t("The statements after the conclusions are unnumbered sections, in this order.")]),
+    ]
+    for heading, text in back:
+        out.append(p("HeadingUnnumbered", t(heading)))
+        out.append(p("FirstParagraph", *text))
     out.append(p("HeadingUnnumbered", t("References")))
 
     out.append(ref(1, "Wong, B.", "Points of view: Color blindness", "Nature Methods", "2011", "8", "441",
@@ -337,7 +369,8 @@ def write(path: Path) -> None:
     MEDIA.clear()
     document = body()
     b.write_package(path, V, "docx", document, "A two-column preprint set with preprint-style: page, type and references",
-                    ("A two-column preprint set with preprint-style", "Example et al."), MEDIA, LINKS)
+                    ("A two-column preprint set with preprint-style", "Example et al."), MEDIA, LINKS,
+                    notice="This preprint has not been peer reviewed. Licence: CC BY 4.0.", creator=AUTHORS)
 
 
 def main() -> int:

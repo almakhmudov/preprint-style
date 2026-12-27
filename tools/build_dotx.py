@@ -2,7 +2,7 @@
 
 The page, fonts, sizes and spacing are those of latex/preprintstyle.cls; the numbers below are the same numbers.
 
-    python tools/build_dotx.py           write word/preprint-style*.dotx
+    python tools/build_dotx.py           write word/preprint-style.dotx and word/preprint-style-si.dotx
     python tools/build_dotx.py --check   build again in a temporary folder and compare with the files in word/
 
 The archives are reproducible: fixed part order, fixed time stamps, no author or date in the document properties.
@@ -43,6 +43,7 @@ BIB_HANG = 285  # 14.27 pt, measured in the LaTeX PDF
 PARINDENT = 200  # 10 pt = 1 em
 
 BLUE = "0072B2"
+ORCID_GREEN = "A6CE39"
 RED = "CC0000"
 GREY = "666666"
 RULE = "808080"
@@ -68,14 +69,13 @@ class Paper:
 
 
 A4 = Paper("a4", 11906, 16838, 59)
-LETTER = Paper("letter", 12240, 15840, 55)
 
 
 @dataclass(frozen=True)
 class Variant:
     stem: str
     paper: Paper
-    si: bool  # supplementary information: one column across the 177.8 mm block, S numbers, 10/13, no abstract
+    si: bool  # supplementary information: one column across the 177.8 mm block, S numbers, 11/14, no abstract
 
     @property
     def body_width(self) -> int:
@@ -87,8 +87,13 @@ class Variant:
 
     @property
     def leading(self) -> int:
-        """Leading of the body in points: 13 on the long line of the supplement, as in LaTeX."""
-        return 13 if self.si else 12
+        """Leading of the body in points: 14 on the long line of the supplement, as in LaTeX."""
+        return 14 if self.si else 12
+
+    @property
+    def body_size(self) -> int:
+        """Size of the body in points: 11 in the supplement, as in LaTeX."""
+        return 11 if self.si else 10
 
     def side_margin(self, width: int) -> tuple[int, int]:
         left = (self.paper.width - width) // 2
@@ -98,8 +103,6 @@ class Variant:
 VARIANTS = (
     Variant("preprint-style", A4, si=False),
     Variant("preprint-style-si", A4, si=True),
-    Variant("preprint-style-letter", LETTER, si=False),
-    Variant("preprint-style-si-letter", LETTER, si=True),
 )
 
 # ------------------------------------------------------------------ XML helpers
@@ -199,7 +202,7 @@ def styles_xml(v: Variant) -> str:
         "<w:docDefaults><w:rPrDefault><w:rPr>",
         fonts(SERIF),
         '<w:kern w:val="16"/>',
-        size(10),
+        size(v.body_size),
         '<w:lang w:val="en-GB" w:eastAsia="en-GB" w:bidi="ar-SA"/>',
         '<w14:ligatures w14:val="standard"/>',
         "</w:rPr></w:rPrDefault><w:pPrDefault><w:pPr>",
@@ -208,7 +211,7 @@ def styles_xml(v: Variant) -> str:
         # ---- defaults Word expects
         '<w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/><w:qFormat/>'
         f'<w:pPr><w:widowControl/>{spacing(0, 0, v.leading)}<w:jc w:val="both"/></w:pPr>'
-        f"<w:rPr>{fonts(SERIF)}{size(10)}</w:rPr></w:style>",
+        f"<w:rPr>{fonts(SERIF)}{size(v.body_size)}</w:rPr></w:style>",
         '<w:style w:type="character" w:default="1" w:styleId="DefaultParagraphFont">'
         '<w:name w:val="Default Paragraph Font"/><w:uiPriority w:val="1"/><w:semiHidden/><w:unhideWhenUsed/></w:style>',
         '<w:style w:type="table" w:default="1" w:styleId="TableNormal"><w:name w:val="Normal Table"/>'
@@ -221,7 +224,8 @@ def styles_xml(v: Variant) -> str:
         pstyle("BodyText", "Body Text", f'<w:ind w:firstLine="{PARINDENT}"/>', nxt="BodyText"),
         pstyle("FirstParagraph", "First Paragraph", '<w:ind w:firstLine="0"/>', nxt="BodyText"),
         # ---- title block
-        pstyle("ArticleType", "Article Type", f'<w:keepNext/>{spacing(0, 5, 10)}<w:jc w:val="left"/>',
+        # the label "Supplementary Information" above the title of the supplement
+        pstyle("SupplementLabel", "Supplement Label", f'<w:keepNext/>{spacing(0, 5, 10)}<w:jc w:val="left"/>',
                f"{label_rpr()}<w:color w:val=\"{BLUE}\"/>", nxt="Title"),
         pstyle("Title", "Title", f'<w:keepNext/>{spacing(0, 9, 20)}<w:jc w:val="left"/>',
                f"{fonts(SANS)}<w:b/><w:bCs/>{size(17)}", nxt="Author"),
@@ -229,10 +233,13 @@ def styles_xml(v: Variant) -> str:
                f"{fonts(SANS)}{size(10)}", nxt="Affiliation"),
         pstyle("Affiliation", "Affiliation", f'<w:keepNext/>{spacing(0, 0, 10)}<w:jc w:val="left"/>',
                f"{fonts(SANS)}{size(8)}", nxt="Affiliation"),
-        # the supplement has no abstract: the rule under the title block is the bottom border of this paragraph
-        pstyle("CorrespondingAuthor", "Corresponding Author",
-               (f'<w:keepNext/><w:pBdr>{border("bottom", RULE, 4, 9)}</w:pBdr>{spacing(0, 14, 10)}' if v.si
-                else f'<w:keepNext/>{spacing(0, 9, 10)}') + '<w:jc w:val="left"/>',
+        pstyle("CorrespondingAuthor", "Corresponding Author", f'<w:keepNext/>{spacing(0, 0, 10)}<w:jc w:val="left"/>',
+               f"{fonts(SANS)}{size(8)}", nxt="DateLine"),
+        # "Version 1, 27 December 2026"; the supplement has no abstract, so the rule under its title block is the
+        # bottom border of this paragraph
+        pstyle("DateLine", "Date Line",
+               (f'<w:keepNext/><w:pBdr>{border("bottom", RULE, 4, 9)}</w:pBdr>{spacing(3, 14, 10)}' if v.si
+                else f'<w:keepNext/>{spacing(3, 9, 10)}') + '<w:jc w:val="left"/>',
                f"{fonts(SANS)}{size(8)}", nxt="FirstParagraph" if v.si else "Abstract"),
         pstyle("Abstract", "Abstract",
                f'<w:pBdr>{border("top", RULE, 4, 7)}</w:pBdr>{spacing(0, 4, 12)}'
@@ -244,9 +251,9 @@ def styles_xml(v: Variant) -> str:
                nxt="FirstParagraph"),
         # ---- headings, numbered through numbering.xml (numId 1)
         pstyle("Heading1", "heading 1",
-               f'<w:keepNext/><w:keepLines/><w:numPr><w:numId w:val="1"/></w:numPr>{spacing(12, 4, 13)}'
+               f'<w:keepNext/><w:keepLines/><w:numPr><w:numId w:val="1"/></w:numPr>{spacing(12, 4, 14)}'
                f'<w:ind w:left="{a}" w:hanging="{a}"/><w:jc w:val="left"/><w:outlineLvl w:val="0"/>',
-               f"{fonts(SANS)}<w:b/><w:bCs/>{size(11)}", nxt="FirstParagraph"),
+               f"{fonts(SANS)}<w:b/><w:bCs/>{size(12)}", nxt="FirstParagraph"),
         pstyle("Heading2", "heading 2",
                f'<w:keepNext/><w:keepLines/><w:numPr><w:ilvl w:val="1"/><w:numId w:val="1"/></w:numPr>'
                f'{spacing(9, 3, 12)}<w:ind w:left="{b}" w:hanging="{b}"/><w:jc w:val="left"/><w:outlineLvl w:val="1"/>',
@@ -256,10 +263,12 @@ def styles_xml(v: Variant) -> str:
                f'{spacing(6, 2, 12)}<w:ind w:left="{c}" w:hanging="{c}"/><w:jc w:val="left"/><w:outlineLvl w:val="2"/>',
                f"{fonts(SANS)}<w:i/><w:iCs/>{size(10)}", nxt="FirstParagraph"),
         pstyle("HeadingUnnumbered", "Heading Unnumbered",
-               f'<w:keepNext/><w:keepLines/>{spacing(12, 4, 13)}<w:jc w:val="left"/><w:outlineLvl w:val="0"/>',
-               f"{fonts(SANS)}<w:b/><w:bCs/>{size(11)}", nxt="FirstParagraph"),
+               f'<w:keepNext/><w:keepLines/>{spacing(12, 4, 14)}<w:jc w:val="left"/><w:outlineLvl w:val="0"/>',
+               f"{fonts(SANS)}<w:b/><w:bCs/>{size(12)}", nxt="FirstParagraph"),
         # ---- figures, captions, tables, equations
-        pstyle("Figure", "Figure", f'<w:keepNext/>{spacing(0, 0)}<w:jc w:val="center"/>', nxt="caption"),
+        # in the supplement a figure narrower than the block stands flush left, its caption as wide as it
+        pstyle("Figure", "Figure", f'<w:keepNext/>{spacing(0, 0)}<w:jc w:val="{"left" if v.si else "center"}"/>',
+               nxt="caption"),
         pstyle("caption", "caption", f'{spacing(6, 4, 10)}<w:jc w:val="both"/>',
                f"{fonts(SANS)}{size(8)}", nxt="FirstParagraph", extra='<w:uiPriority w:val="35"/><w:unhideWhenUsed/>'),
         # a caption above a table: the caption kept on the page of the table below it
@@ -280,11 +289,16 @@ def styles_xml(v: Variant) -> str:
                extra='<w:uiPriority w:val="99"/><w:unhideWhenUsed/>'),
         pstyle("Header", "header", f"{hdr_tabs}{spacing(0, 0, 10)}<w:jc w:val=\"left\"/>",
                f"{fonts(SANS)}{size(8)}<w:color w:val=\"{GREY}\"/>", extra='<w:uiPriority w:val="99"/><w:unhideWhenUsed/>'),
+        # a line above the page number on page 1: licence, "not peer reviewed"
+        pstyle("PreprintNotice", "Preprint Notice", f'{spacing(0, 2, 10)}<w:jc w:val="center"/>',
+               f"{fonts(SANS)}{size(8)}<w:color w:val=\"{GREY}\"/>", based="Footer"),
         pstyle("Footer", "footer", f"{hdr_tabs}{spacing(0, 0, 10)}<w:jc w:val=\"center\"/>",
                f"{fonts(SANS)}{size(8)}<w:color w:val=\"{GREY}\"/>", extra='<w:uiPriority w:val="99"/><w:unhideWhenUsed/>'),
         # ---- character styles
         cstyle("Label", "Label", label_rpr()),
         cstyle("CaptionLabel", "Caption Label", "<w:b/><w:bCs/>"),
+        cstyle("ORCID", "ORCID", f'{fonts(SANS)}<w:b/><w:bCs/><w:color w:val="{ORCID_GREEN}"/>'
+               '<w:vertAlign w:val="superscript"/>'),
         cstyle("Placeholder", "Placeholder", f'<w:b/><w:bCs/><w:color w:val="{RED}"/>'),
         cstyle("Hyperlink", "Hyperlink", f'<w:color w:val="{BLUE}"/>', extra='<w:uiPriority w:val="99"/><w:unhideWhenUsed/>'),
         cstyle("RunInHeading", "Run-in Heading", f"{fonts(SANS)}<w:b/><w:bCs/>{size(10)}"),
@@ -418,8 +432,10 @@ def empty_header_xml() -> str:
     return f'{HEAD}<w:hdr {NS}><w:p><w:pPr><w:pStyle w:val="Header"/></w:pPr></w:p></w:hdr>'
 
 
-def footer_xml(v: Variant) -> str:
-    return f'{HEAD}<w:ftr {NS}><w:p><w:pPr><w:pStyle w:val="Footer"/></w:pPr>{page_field(v)}</w:p></w:ftr>'
+def footer_xml(v: Variant, notice: str = "") -> str:
+    """The page number; on page 1 (notice given), the preprint notice in a line above it."""
+    above = f'<w:p><w:pPr><w:pStyle w:val="PreprintNotice"/></w:pPr>{run(notice)}</w:p>' if notice else ""
+    return f'{HEAD}<w:ftr {NS}>{above}<w:p><w:pPr><w:pStyle w:val="Footer"/></w:pPr>{page_field(v)}</w:p></w:ftr>'
 
 
 # ------------------------------------------------------------------ sections
@@ -428,7 +444,7 @@ def sect_pr(v: Variant, cols: int = 1, first: bool = False, continuous: bool = F
     left, right = v.side_margin(FULL)
     refs = '<w:headerReference w:type="default" r:id="rIdHeader"/><w:footerReference w:type="default" r:id="rIdFooter"/>'
     if first:
-        refs += '<w:headerReference w:type="first" r:id="rIdHeaderFirst"/><w:footerReference w:type="first" r:id="rIdFooter"/>'
+        refs += '<w:headerReference w:type="first" r:id="rIdHeaderFirst"/><w:footerReference w:type="first" r:id="rIdFooterFirst"/>'
     col = (
         f'<w:cols w:num="2" w:space="{GUTTER}" w:equalWidth="1"/>' if cols == 2 else '<w:cols w:space="720"/>'
     )
@@ -456,12 +472,20 @@ def sup(text: str) -> str:
     return run(text, '<w:vertAlign w:val="superscript"/>')
 
 
-def title_block(v: Variant, *, kind: str, title: str, authors: str, affiliations: list[str],
-                corresponding: str, abstract: str = "", keywords: str | None = None) -> list[str]:
+def orcid(identifier: str, rid: str) -> str:
+    """A green "iD" after an author's name, linked (relationship rid) to https://orcid.org/<identifier>."""
+    return (f'<w:r><w:rPr><w:rStyle w:val="ORCID"/></w:rPr><w:t xml:space="preserve">\u2009</w:t></w:r>'
+            f'<w:hyperlink r:id="{rid}"><w:r><w:rPr><w:rStyle w:val="ORCID"/></w:rPr><w:t>iD</w:t></w:r></w:hyperlink>')
+
+
+def title_block(v: Variant, *, title: str, authors: str, affiliations: list[str], corresponding: str,
+                dateline: str, abstract: str = "", keywords: str | None = None) -> list[str]:
     """Paragraphs of the title block; the last one carries the section break when the body has two columns."""
-    out = [para("ArticleType", run(kind)), para("Title", run(title)), para("Author", authors)]
+    out = [para("SupplementLabel", run("Supplementary Information"))] if v.si else []
+    out += [para("Title", run(title)), para("Author", authors)]
     out += [para("Affiliation", a) for a in affiliations]
     out.append(para("CorrespondingAuthor", corresponding))
+    out.append(para("DateLine", dateline))
     if v.si:  # no abstract or keywords in the supplement
         return out
     out.append(labelled("Abstract", "Abstract", abstract))
@@ -481,18 +505,30 @@ def end_title_block(v: Variant, paragraphs: list[str]) -> list[str]:
     return paragraphs
 
 
+BACK_MATTER = (
+    ("Supporting Information", "What the supplementary information contains."),
+    ("Author contributions", "Who did what, for example in CRediT roles."),
+    ("Conflicts of interest", "There are no conflicts to declare."),
+    ("Funding", "Funders and grant numbers."),
+    ("Data availability", "Where the data and the code are kept."),
+    ("Acknowledgements", "People and facilities that helped."),
+)
+NOTICE = "This preprint has not been peer reviewed. Licence: CC BY 4.0."
+
+
 def template_body(v: Variant) -> str:
     authors = (
-        run("First Author") + sup("1,2") + run(", Second Author") + sup("2,*") + run(" and Third Author") + sup("1")
+        run("First Author") + sup("1,2") + orcid("0000-0000-0000-0000", "rIdOrcid") + run(", Second Author")
+        + sup("2,*") + run(" and Third Author") + sup("1")
     )
     paras = title_block(
         v,
-        kind="Supplementary Information" if v.si else "Preprint",
         title="Title of the article",
         authors=authors,
         affiliations=[sup("1") + run("Department, Institution, Postcode City, Country"),
                       sup("2") + run("Department, Institution, Postcode City, Country")],
         corresponding=sup("*") + run("Corresponding author: name@example.org"),
+        dateline=run("Version 1, day month year"),
         abstract=run("Abstract of one paragraph. Replace this text."),
         keywords=run("keyword; keyword; keyword"),  # its bottom border is the rule under the title block
     )
@@ -502,7 +538,12 @@ def template_body(v: Variant) -> str:
         para("FirstParagraph", run("The first paragraph after a heading has no indent (style First Paragraph); "
                                    "the next ones are in the style Body Text.")),
         para("BodyText", run("Body text. Headings are numbered by the styles Heading 1 to 3; the style Heading "
-                             "Unnumbered is for acknowledgements and references.")),
+                             "Unnumbered is for the statements after the conclusions and the references.")),
+    ]
+    if not v.si:  # the statements after the conclusions, in the usual order; delete those that do not apply
+        paras += [x for heading, text in BACK_MATTER
+                  for x in (para("HeadingUnnumbered", run(heading)), para("FirstParagraph", run(text)))]
+    paras += [
         para("HeadingUnnumbered", run("References")),
         para("Bibliography", run("(1)") + "<w:r><w:tab/></w:r>" + run("Reference list, written by Zotero with "
                                                                       "the American Chemical Society style.")),
@@ -534,6 +575,7 @@ def content_types(kind: str, media: dict[str, bytes]) -> str:
         ("/word/header1.xml", f"{WML}.header+xml"),
         ("/word/header2.xml", f"{WML}.header+xml"),
         ("/word/footer1.xml", f"{WML}.footer+xml"),
+        ("/word/footer2.xml", f"{WML}.footer+xml"),
         ("/docProps/core.xml", "application/vnd.openxmlformats-package.core-properties+xml"),
         ("/docProps/app.xml", "application/vnd.openxmlformats-officedocument.extended-properties+xml"),
     ]
@@ -562,6 +604,7 @@ def document_rels(extra: list[tuple[str, str, str, str | None]]) -> str:
         ("rIdHeader", "header", "header1.xml", None),
         ("rIdHeaderFirst", "header", "header2.xml", None),
         ("rIdFooter", "footer", "footer1.xml", None),
+        ("rIdFooterFirst", "footer", "footer2.xml", None),
         *extra,
     ]
     body = "".join(
@@ -571,12 +614,14 @@ def document_rels(extra: list[tuple[str, str, str, str | None]]) -> str:
     return f'{HEAD}<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">{body}</Relationships>'
 
 
-def core_xml(title: str) -> str:
+def core_xml(title: str, creator: str = "") -> str:
     return (
         f'{HEAD}<cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" '
         'xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" '
         'xmlns:dcmitype="http://purl.org/dc/dcmitype/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">'
-        f"<dc:title>{escape(title)}</dc:title><dc:description>preprint-style v{VERSION}</dc:description>"
+        f"<dc:title>{escape(title)}</dc:title>"
+        + (f"<dc:creator>{escape(creator)}</dc:creator>" if creator else "")
+        + f"<dc:description>preprint-style v{VERSION}</dc:description>"
         "</cp:coreProperties>"
     )
 
@@ -598,12 +643,14 @@ def write_package(
     running: tuple[str, str],
     media: dict[str, bytes] | None = None,
     extra_rels: list[tuple[str, str, str, str | None]] | None = None,
+    notice: str = "",
+    creator: str = "",
 ) -> None:
     media = media or {}
     parts: list[tuple[str, bytes]] = [
         ("[Content_Types].xml", content_types(kind, media).encode()),
         ("_rels/.rels", package_rels().encode()),
-        ("docProps/core.xml", core_xml(title).encode()),
+        ("docProps/core.xml", core_xml(title, creator).encode()),
         ("docProps/app.xml", app_xml().encode()),
         ("word/document.xml", document.encode()),
         ("word/_rels/document.xml.rels", document_rels(extra_rels or []).encode()),
@@ -614,6 +661,7 @@ def write_package(
         ("word/header1.xml", header_xml(v, *running).encode()),
         ("word/header2.xml", empty_header_xml().encode()),
         ("word/footer1.xml", footer_xml(v).encode()),
+        ("word/footer2.xml", footer_xml(v, notice).encode()),
         *((f"word/media/{n}", data) for n, data in sorted(media.items())),
     ]
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -631,7 +679,9 @@ def build(folder: Path) -> list[Path]:
     for v in VARIANTS:
         path = folder / f"{v.stem}.dotx"
         right = "Supplementary Information" if v.si else "Author et al."
-        write_package(path, v, "dotx", template_body(v), f"preprint-style template ({v.stem})", ("Short title", right))
+        write_package(path, v, "dotx", template_body(v), f"preprint-style template ({v.stem})", ("Short title", right),
+                      extra_rels=[("rIdOrcid", "hyperlink", "https://orcid.org/0000-0000-0000-0000", "External")],
+                      notice=NOTICE)
         written.append(path)
     return written
 

@@ -1,10 +1,10 @@
-# preprint-style 0.1.0: tooling only. The LaTeX files need a TeX distribution (TeX Live 2023 or newer).
+# preprint-style 0.1.0: tooling only. The LaTeX files need LaTeX 2023-11-01 or newer (TeX Live 2024).
 [workspace]
 name = "preprint-style"
 channels = ["conda-forge"]
 platforms = ["osx-arm64", "linux-64"]
 version = "0.1.0"
-description = "One look for preprints, supplements and drafts in LaTeX and Word"
+description = "One look for preprints and their supplements in LaTeX and Word"
 license = "MIT"
 
 [dependencies]
@@ -15,11 +15,13 @@ pandoc = ">=3.15,<4"
 [tasks]
 # Word templates and example document, written by standard-library Python
 dotx = "python tools/build_dotx.py && python tools/build_example_docx.py && python tools/build_example_si_docx.py"
-check-dotx = "python tools/check_dotx.py word/preprint-style.dotx word/preprint-style-si.dotx word/preprint-style-letter.dotx word/preprint-style-si-letter.dotx word/example.docx word/example-si.docx"
+check-dotx = "python tools/check_dotx.py word/preprint-style.dotx word/preprint-style-si.dotx word/example.docx word/example-si.docx"
 reproducible = "python tools/build_dotx.py --check && python tools/build_example_docx.py --check && python tools/build_example_si_docx.py --check"
 # LaTeX examples (latexmk and pdflatex from the TeX distribution on PATH)
 latex = { cmd = "latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex supplement.tex", cwd = "latex/example" }
 check-latex = "python tools/check_latex.py"
+# every word of the four example PDFs inside the text block (pdftotext)
+check-bbox = "python tools/check_bbox.py"
 check-csl = "python tools/check_csl.py"
 checksums = "python tools/checksums.py"
 verify = "python tools/checksums.py --verify"

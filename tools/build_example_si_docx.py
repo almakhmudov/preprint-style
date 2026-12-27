@@ -4,12 +4,13 @@
     python tools/build_example_si_docx.py --check   build again in memory and compare the XML parts with the file
 
 The styles, numbering, settings, headers and footers are those of word/preprint-style-si.dotx (same generator):
-one column across the 177.8 mm block, body 10/13 pt, S numbers, no abstract. The helpers are those of
+one column across the 177.8 mm block, body 11/14 pt, S numbers, no abstract. The helpers are those of
 build_example_docx.py; the reference is typed in as achemso.bst writes it.
 """
 
 from __future__ import annotations
 
+import re
 import sys
 import tempfile
 from pathlib import Path
@@ -43,21 +44,21 @@ def spaced(paragraphs: list[str], before: bool = True, after: bool = True) -> li
     """Space above the first and below the last paragraph of a float set in the text (Word adds the space after
     one paragraph to the space before the next, so a float next to a heading or another float takes none there)."""
     out = list(paragraphs)
-    if before:
-        out[0] = out[0].replace('"/></w:pPr>', f'"/><w:spacing w:before="{FLOAT_SEP}"/></w:pPr>', 1)
+    if before:  # right after the paragraph style, where w:spacing belongs
+        out[0] = re.sub(r'(<w:pStyle w:val="[^"]+"/>)', rf'\1<w:spacing w:before="{FLOAT_SEP}"/>', out[0], count=1)
     if after:
-        out[-1] = out[-1].replace('"/></w:pPr>', f'"/><w:spacing w:after="{FLOAT_SEP}"/></w:pPr>', 1)
+        out[-1] = re.sub(r'(<w:pStyle w:val="[^"]+"/>)', rf'\1<w:spacing w:after="{FLOAT_SEP}"/>', out[-1], count=1)
     return out
 
 
 def body() -> str:
     out: list[str] = []
     authors = (
-        t("Ada Example") + b.sup("1,2") + t(", Ben Sample") + b.sup("2,*") + t(" and Cleo Placeholder") + b.sup("1")
+        t("Ada Example") + b.sup("1,2") + ex.orcid("0000-0002-1825-0097") + t(", Ben Sample") + b.sup("2,*")
+        + t(" and Cleo Placeholder") + b.sup("1")
     )
     out += b.title_block(
         V,
-        kind="Supplementary Information",
         title=TITLE,
         authors=authors,
         affiliations=[
@@ -66,6 +67,7 @@ def body() -> str:
         ],
         corresponding=b.sup("*") + t("Corresponding author: ")
         + ex.link("mailto:ben.sample@example.org", "ben.sample@example.org"),
+        dateline=t(ex.DATELINE),
     )
 
     out.append(p("Heading1", t("Additional methods")))
@@ -79,35 +81,38 @@ def body() -> str:
     out.append(p("FirstParagraph",
         t("The supplementary information is set in one column across the whole text block of "), qty("177.8", "mm"),
         t(", as wide as the main text, and has no abstract. Sections, equations, figures, tables and pages are "
-          "numbered with the prefix S. The type sizes, headings, captions and tables are those of the main text; "
-          "only the leading of the body is "), qty("1", "pt"), t(" larger, "), qty("10", "pt"), t(" on "),
-        qty("13", "pt"), t(", because a long line is easier to follow with more space between the lines.")))
+          "numbered with the prefix S. The headings, captions and tables are those of the main text; only the body "
+          "is larger, "), qty("11", "pt"), t(" on "), qty("14", "pt"),
+        t(", because a long line is easier to follow in larger type with more space between the lines.")))
 
-    caption = ex.table_caption(1, "Residuals of the fit of Eq. (S1) for three noise levels.", prefix="S")
-    out += spaced([caption], after=False)
     mm = b.tw
     # about the column widths of the LaTeX table; Arial needs a little more room than TeX Gyre Heros
     cols = [(mm(13.5), "left"), (mm(19), "center"), (mm(18), "center"), (mm(14), "center")]
+    caption = ex.table_caption(1, "Residuals of the fit of Eq. (S1) for three noise levels.", prefix="S",
+                               width=sum(w for w, _ in cols))
+    out += spaced([caption], after=False)
     rows = [
         [t("Noise"), t("Mean / mm"), t("RMS / mm"), t("Samples")],
         [t("Low"), t("0.002"), t("0.011"), t("20")],
         [t("Medium"), t("0.004"), t("0.039"), t("20")],
         [t("High"), t("0.010"), t("0.098"), t("20")],
     ]
-    out.append(ex.table(cols, rows, centred=True))
+    out.append(ex.table(cols, rows, narrow=True))
 
     out.append(p("Heading1", t("Additional figures")))
     out.append(p("FirstParagraph",
         t("A figure drawn for the full width of the main text, such as Figure S1, fills the text block; one drawn "
           "for a column of the main text, "), qty("84.7", "mm"),
-        t(" wide, is centred, as Figure S2 shows. Both go in at their printed size.")))
+        t(" wide, is set flush left with a caption as wide as the figure, as Figure S2 shows. Both go in at their "
+          "printed size.")))
     out += spaced(ex.figure("fullwidth", 1, [
         t("Three kinds of panel across the full width of "), qty("177.8", "mm"), t(". (a)\u00a0Histogram of 4000 "
           "synthetic lengths with the normal density. (b)\u00a0Extension against load with a straight-line fit. "
           "(c)\u00a0A signed field on the diverging colour map, with limits symmetric about zero.")], prefix="S"))
     out += spaced(ex.figure("column", 2, [
-        t("The figure of one column from the main text, "), qty("84.7", "mm"), t(" wide, centred in the text block.")],
-        prefix="S"), before=False, after=False)
+        t("The figure of one column from the main text, "), qty("84.7", "mm"),
+        t(" wide, flush left in the text block, with its caption at the width of the figure.")],
+        prefix="S", narrow=True), before=False, after=False)
 
     out.append(p("Heading1", t("Additional notes")))
     out.append(p("FirstParagraph", t(
@@ -127,7 +132,8 @@ def write(path: Path) -> None:
     ex.MEDIA.clear()
     document = body()
     b.write_package(path, V, "docx", document, TITLE,
-                    ("A two-column preprint set with preprint-style", "Supplementary Information"), ex.MEDIA, ex.LINKS)
+                    ("A two-column preprint set with preprint-style", "Supplementary Information"), ex.MEDIA, ex.LINKS,
+                    creator=ex.AUTHORS)
 
 
 def main() -> int:
