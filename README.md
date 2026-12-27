@@ -1,0 +1,220 @@
+# preprint-style
+
+One look for preprints, supplementary information and drafts, in LaTeX and in Word: the same page, columns, fonts,
+sizes, spacing, headings, captions, tables and references. Figures drawn at their printed size with
+[figure-style](https://github.com/almakhmudov/figure-style) go in at 100 %.
+
+![Page 1 of the example in LaTeX (left) and in Word (right)](docs/latex-word.png)
+
+The examples, with dummy content: [LaTeX, two columns](latex/example/main.pdf),
+[LaTeX, supplementary information](latex/example/supplement.pdf) and [Word, exported to PDF](word/example.pdf).
+
+## Files
+
+| file | what it is |
+|---|---|
+| `latex/preprintstyle.cls` | the LaTeX class (pdfLaTeX) |
+| `word/preprint-style.dotx` | Word template, A4, two columns |
+| `word/preprint-style-si.dotx` | Word template, A4, one column, supplementary information |
+| `word/preprint-style-letter.dotx`, `word/preprint-style-si-letter.dotx` | the same on US letter paper |
+| `SHA256SUMS` | checksums of these five files for this version |
+| `latex/example/`, `word/example.docx` | the examples and their figures |
+| `tools/` | generator and checker of the Word templates, checks of the LaTeX examples |
+
+## Use in a project
+
+Copy the files into the project, pinned to one version, so that a manuscript looks the same when the style changes
+later. Each file names its version: the class in `\ProvidesClass` and in its first line, the templates in their
+document properties (File, Properties) and in `word/styles.xml`.
+
+```sh
+v=v0.1.0
+curl -LO https://raw.githubusercontent.com/almakhmudov/preprint-style/$v/latex/preprintstyle.cls
+curl -LO https://raw.githubusercontent.com/almakhmudov/preprint-style/$v/word/preprint-style.dotx
+```
+
+To check later that the copies are still those of the version, compare them with that version's `SHA256SUMS`:
+
+```sh
+curl -sL https://raw.githubusercontent.com/almakhmudov/preprint-style/$v/SHA256SUMS -o SHA256SUMS.preprint-style
+shasum -a 256 preprintstyle.cls preprint-style.dotx   # the same values as in SHA256SUMS.preprint-style
+```
+
+In a clone of this repository, `python tools/checksums.py --verify path/to/preprintstyle.cls` does the comparison
+by file name, after `git checkout v0.1.0`.
+
+## Page
+
+The numbers are the same in LaTeX and Word.
+
+| | A4 | US letter |
+|---|---|---|
+| text block | 177.8 x 249.1 mm (59 lines) | 177.8 x 232.1 mm (55 lines) |
+| margins: top, bottom, left and right | 23.0, 24.9, 16.1 and 16.1 mm | 23.0, 24.3, 19.05 and 19.05 mm |
+| two columns | 85 mm, gutter 7.8 mm | 85 mm, gutter 7.8 mm |
+| one column (supplement, drafts) | 140 mm, centred | 140 mm, centred |
+| running head, page number | baselines 14.5 mm from the top and 14 mm from the foot | the same |
+
+The text block is 7 in (177.8 mm), the widest ACS double-column figure. Single-column figures of ACS (84.7 mm),
+RSC (83 mm) and AIP (85 mm) fit the 85 mm column, and double-column figures of RSC (171 mm) and AIP (170 mm) fit
+the text block. In the one-column layout, full-width figures and tables (`figure*`, `table*`) take the whole
+177.8 mm block, so that a figure drawn for the full width of the main text keeps its size in the supplement.
+
+## Type
+
+| element | LaTeX | Word | size / leading |
+|---|---|---|---|
+| body, abstract | TeX Gyre Termes | Times New Roman | 10 / 12 pt, justified, indent 1 em |
+| maths | newtxmath | Cambria Math (see below) | 10 pt |
+| title | TeX Gyre Heros bold | Arial bold | 17 / 20 pt |
+| authors | Heros | Arial | 10 / 13 pt |
+| affiliations, corresponding author | Heros | Arial | 8 / 10 pt |
+| labels (Abstract, Keywords, box title, article type) | Heros bold capitals, tracked 0.5 pt | Arial bold capitals, tracked 0.5 pt | 8 pt |
+| heading 1, 2, 3 | Heros bold, bold, italic | Arial bold, bold, italic | 11 / 13, 10 / 12, 10 / 12 pt |
+| captions, tables | Heros, label bold | Arial, label bold | 8 / 10 pt |
+| references | Termes | Times New Roman | 8 / 10 pt, ragged right |
+| summary box | Termes on a light grey fill | Times New Roman on a light grey fill | 9 / 11 pt |
+| running head, page number | Heros, grey | Arial, grey | 8 pt |
+| code | TeX Gyre Cursor | Courier New | 10 pt |
+
+Headings are numbered 1, 1.1 and 1.1.1 (S1, S1.1 and S1.1.1 in the supplement); the number sits in a box of fixed
+width, so that a heading of two lines hangs. Links to web addresses and DOIs are blue (`#0072B2`, the blue of
+figure-style); links within the document (references to figures, tables, equations and citations) are black in
+both programs, because Word cannot colour them.
+
+## LaTeX
+
+```latex
+\documentclass[cleveref]{preprintstyle}   % options below
+\title{Title of the article}
+\runningtitle{Short title}                % running head, left
+\runningauthor{Author et al.}             % running head, right
+\articletype{Preprint}                    % optional label above the title
+\author[1,2]{First Author}
+\author[2,*]{Second Author}               % * marks the corresponding author
+\affiliation[1]{Department, Institution, Postcode City, Country}
+\affiliation[2]{Department, Institution, Postcode City, Country}
+\email{name@example.org}
+\begin{abstract} ... \end{abstract}
+\keywords{keyword; keyword}
+\begin{document}
+\maketitle
+...
+\bibliography{references}
+\end{document}
+```
+
+| option | effect |
+|---|---|
+| `twocolumn` (default), `onecolumn` | two columns of 85 mm, or one of 140 mm |
+| `a4paper` (default), `letterpaper` | paper size |
+| `si` | supplementary information: S before the numbers of sections, equations, figures, tables and pages, and a "Supplementary Information" label above the title |
+| `lineno` | line numbers for review copies |
+| `final` | every `\ph{}` left in the text is an error, so the build fails |
+| `cleveref` | loads cleveref after hyperref (`\cref`, `\Cref`; "Figure 1", "Table 1", "Eq. (1)") |
+
+| command | effect |
+|---|---|
+| `\ph{text}` | placeholder in bold red; the log counts the placeholders left |
+| `\panel{a}` | a panel letter as in figure-style: (a) |
+| `\summarybox[Significance]{text}` | a statement in a light grey box with a small title; default title "Summary" |
+| `\cite{key}` | superscript number; write it before the punctuation, it moves after it |
+
+The class loads amsmath, newtxmath, siunitx, mhchem (version 4), booktabs, graphicx, microtype, caption, titlesec,
+fancyhdr, enumitem, xcolor, achemso and hyperref; tables are set in the sans-serif font at 8 pt with booktabs rules
+(0.75 pt above and below, 0.5 pt under the header). Include figures at their natural size, without `width=`, so
+that the 8 pt lettering stays 8 pt.
+
+It needs TeX Live 2023 or newer (or MiKTeX with the same packages) and pdfLaTeX; build with
+`latexmk -pdf main.tex`.
+
+### References
+
+ACS style with article titles and DOIs: `achemso.bst` through the achemso package (natbib, numbers in superscript,
+sorted and compressed, reference numbers in parentheses). achemso writes its settings to `acs-<jobname>.bib` next
+to the document; keep that file out of version control. Author lists longer than 15 names are cut to the first
+author and "et al.".
+
+## Word
+
+Open a template (double click, or File, New from Template) to start a document. Apply the styles from the Styles
+pane; the important ones:
+
+| style | for |
+|---|---|
+| Article Type, Title, Author, Affiliation, Corresponding Author | the title block; superscripts by hand |
+| Abstract, Keywords | the label in the character style Label, then a tab, then the text |
+| Heading 1, 2, 3 | numbered headings |
+| Heading Unnumbered | Acknowledgements, Data availability, References |
+| First Paragraph, Body Text | the paragraph after a heading (no indent), and the others |
+| Figure, caption, Caption Label | the paragraph that holds a picture, its caption, and the bold "Figure 1." |
+| Table Text and the table style Booktabs | tables with rules as in LaTeX |
+| Equation | Tab, the equation, Tab, the number: centred, number at the right edge of the column |
+| Summary Box Title, Summary Box | the grey box |
+| List Bullet, List Number | lists |
+| Bibliography | the reference list |
+| Placeholder, Code, Run-in Heading, Hyperlink | character styles |
+
+**Sections.** The title block is a section of one column; a continuous section break follows, and the text runs
+in two columns. For a figure or table across both columns, insert a continuous section break before and after it
+(Layout, Breaks, Continuous) and set the section between them to one column (Layout, Columns, One). In the
+supplement template the text has one column of 140 mm; a full-width figure goes into a section between continuous
+breaks whose left and right margins are 16.1 mm (A4) or 19.05 mm (letter).
+
+**Captions.** Word's Insert Caption gives "Figure 1"; apply the character style Caption Label to "Figure 1." In the
+supplement, write "Figure S" before the number field.
+
+**Line numbers** are off. For a review copy: Layout, Line Numbers, Continuous, in each section of the text.
+
+**Maths font.** Word sets equations in Cambria Math. STIX Two Math matches Times better and is installed with macOS
+(`/System/Library/Fonts/Supplemental/STIXTwoMath.otf`); choose it as the default font for math regions in Word's
+equation options. On Windows it must be installed first ([STIX fonts](https://github.com/stipub/stixfonts)). The
+templates keep Cambria Math, which every copy of Word has.
+
+**References.** Use Zotero with the citation style "American Chemical Society" (Document Preferences in the Zotero
+tab). If the inserted list does not take the paragraph style Bibliography, select it and apply that style: 8 / 10 pt
+Times New Roman, the number in parentheses hanging 5 mm. Zotero's style (the ACS Guide 2026 revision of the CSL
+repository) differs from `achemso.bst` in details: it writes the DOI as `https://doi.org/...` without "DOI:",
+prints issue numbers, sets article titles in title case, uses the short journal name where Zotero has one and
+lists all authors. The layout of the list is the same.
+
+## Known differences between LaTeX and Word
+
+- **Line breaks.** LaTeX breaks paragraphs as a whole and microtype stretches letters slightly, so it often needs a
+  line less than Word for the same text. Hyphenation is on in both.
+- **Floats.** LaTeX moves figures and tables to the top of a column or page; Word keeps them where they are in the
+  text. A full-width table or figure in Word is a section of one column, at its place in the text.
+- **Equations.** A numbered equation in Word is inline maths between tabs, so fractions are set smaller than in a
+  LaTeX display. Cambria Math differs from newtxmath unless STIX Two Math is chosen (above).
+- **Space above a caption at the top of a page.** Word keeps the 6 pt before a table caption at the top of a page;
+  LaTeX does not.
+- **Run-in headings** (`\paragraph`) have 3 pt above them in LaTeX; in Word they are the character style Run-in
+  Heading at the start of a normal paragraph.
+- **References**: see above. The Word example types in the LaTeX output, so that the two can be compared.
+
+## Development
+
+```sh
+pixi run dotx            # write the Word templates and word/example.docx
+pixi run reproducible    # build again and compare: the same file, or the same XML parts
+pixi run check-dotx      # list every style with font, size and spacing, and the sections
+pixi run latex           # build the LaTeX examples (TeX Live on PATH)
+pixi run check-latex     # examples, option variants, the final option, embedded fonts
+pixi run -e figures figures   # draw the example figures with figure-style v0.3.0
+pixi run -e figures compare   # docs/latex-word.png
+pixi run checksums       # write SHA256SUMS after a change to a distributed file
+```
+
+`word/example.pdf` is exported by Microsoft Word for Mac:
+`osascript tools/word_to_pdf.applescript "$PWD/word/example.docx" "$PWD/word/example.pdf"`.
+The reasons behind the style, and what is still open, are in [`STYLE_GUIDE.md`](STYLE_GUIDE.md); changes in
+[`CHANGELOG.md`](CHANGELOG.md). Versions are semantic, with tags `vX.Y.Z`.
+
+## How to cite
+
+"Cite this repository" on GitHub reads [`CITATION.cff`](CITATION.cff). Cite the version you used.
+
+## Licence
+
+MIT (see `LICENSE`). The example references in `latex/example/example.bib` are real publications; their metadata
+are from Crossref.
