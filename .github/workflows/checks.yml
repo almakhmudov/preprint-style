@@ -1,0 +1,35 @@
+name: checks
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  # LaTeX examples, option variants, the final-option failure and the embedded fonts
+  latex:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: |
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends -y latexmk texlive-latex-recommended texlive-latex-extra \
+            texlive-fonts-recommended texlive-fonts-extra tex-gyre texlive-science texlive-publishers \
+            texlive-humanities poppler-utils
+      - run: python3 tools/check_latex.py
+
+  # Word templates and example: rebuild gives the same XML parts; styles and sections; checksums
+  word:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: python3 tools/build_dotx.py --check
+      - run: python3 tools/build_example_docx.py --check
+      - run: python3 tools/check_dotx.py word/*.dotx word/example.docx
+      - run: python3 tools/checksums.py --verify
