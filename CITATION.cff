@@ -9,6 +9,7 @@ authors:
     affiliation: "KU Leuven"
     orcid: "https://orcid.org/0000-0002-0776-4930"
 version: 0.1.0
+date-released: 2026-12-27
 license: MIT
 repository-code: "https://github.com/almakhmudov/preprint-style"
 keywords:

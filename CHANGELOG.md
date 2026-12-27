@@ -3,7 +3,7 @@
 Versions follow [semantic versioning](https://semver.org). A change that alters how an existing document looks is at
 least a minor version.
 
-## 0.1.0 (unreleased)
+## 0.1.0 (2026-12-27)
 
 First version.
 
