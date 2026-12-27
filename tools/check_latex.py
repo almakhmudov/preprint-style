@@ -62,7 +62,7 @@ def main() -> int:
     for name in ("main", "supplement"):
         result = latexmk(EXAMPLE, name)
         log = (EXAMPLE / f"{name}.log").read_text(errors="replace")
-        problems = log_problems(log) if result.returncode == 0 else [f"latexmk exit {result.returncode}"]
+        problems = log_problems(log) if result.returncode == 0 else [f"latexmk exit {result.returncode}", *log_problems(log)[:5]]
         if (EXAMPLE / f"{name}.pdf").exists():
             problems += fonts(EXAMPLE / f"{name}.pdf") + outside(EXAMPLE / f"{name}.pdf")
         print(f"{name}.tex: {'ok' if not problems else '; '.join(problems)}")
@@ -89,7 +89,7 @@ def main() -> int:
                 if not ok:
                     failures.append("noplaceholders did not fail on \\ph{}")
                 continue
-            problems = log_problems(log) if result.returncode == 0 else [f"latexmk exit {result.returncode}"]
+            problems = log_problems(log) if result.returncode == 0 else [f"latexmk exit {result.returncode}", *log_problems(log)[:5]]
             if result.returncode == 0 and options != "lineno":
                 problems += outside(folder / f"{stem}.pdf")
             print(f"option {options}: {'ok' if not problems else '; '.join(problems)}")
