@@ -1,0 +1,120 @@
+% main.tex -- example of preprint-style v0.1.0 (two columns, A4). Dummy content.
+% Build: latexmk -pdf main.tex
+\documentclass[cleveref]{preprintstyle}  % options: onecolumn, letterpaper, si, lineno, final, cleveref
+
+\title{A two-column preprint set with preprint-style: page, type and references}
+\runningtitle{A two-column preprint set with preprint-style}
+\runningauthor{Example et al.}
+\articletype{Preprint}
+
+\author[1,2]{Ada Example}
+\author[2,*]{Ben Sample}
+\author[1]{Cleo Placeholder}
+\affiliation[1]{Department of Examples, Example University, 1000 Example City, Country}
+\affiliation[2]{Institute of Samples, Sample Institute, 2000 Sample Town, Country}
+\email{ben.sample@example.org}
+
+\begin{abstract}
+This document shows every element of the preprint-style class with dummy content: the title block, an abstract and
+keywords that span the full width, numbered headings on three levels, a figure of one column, a table across both
+columns, an equation, quantities with units, a chemical formula, a summary box, a list, a placeholder and references in
+the style of the American Chemical Society. The Word template of the same version sets the same page with the same
+fonts, sizes and spacing, so that a manuscript looks alike in either program.
+\end{abstract}
+\keywords{preprint; typesetting; LaTeX; Word template; reproducibility}
+
+\begin{document}
+\maketitle
+
+\section{Introduction}
+A preprint is read on screen and printed on A4 or US letter paper. This class sets it in two columns of \qty{85}{mm}
+with a gutter of \qty{7.8}{mm}, which together give the \qty{177.8}{mm} of a double-column figure, so that figures
+drawn at their printed size go in at \qty{100}{\percent}. The body is set in a Times design at \qty{10}{pt} on
+\qty{12}{pt}; headings, captions and tables are set in a Helvetica design, as is the lettering of the figures.
+
+Colours follow the palette of Okabe and Ito, which stays distinct with the common forms of colour blindness.\cite{wong2011}
+The figures were drawn with Matplotlib,\cite{hunter2007} the data with NumPy and SciPy.\cite{harris2020, virtanen2020}
+
+\subsection{Structure of the page}
+The title block and the abstract span the full width; the text then runs in two columns. Each page after the first
+carries a running head with a short title and the authors, and every page carries its number at the foot.
+Paragraphs are indented by one em, except after a heading.
+
+\subsubsection{Third-level headings}
+The third level is set in italic. A run-in heading below it is written with \verb|\paragraph|.
+
+\paragraph{Run-in heading} The text continues on the same line, after a full stop.
+
+\section{Methods}
+\subsection{Equations and units}
+Displayed equations are centred and numbered at the right margin:
+\begin{equation}
+  x(t) = x_0 \, \mathrm{e}^{-t/\tau} \cos(\omega t), \qquad \omega = \sqrt{\frac{k}{m} - \frac{1}{\tau^{2}}},
+  \label{eq:oscillator}
+\end{equation}
+with the initial displacement $x_0 = \qty{1.0}{mm}$, the decay time $\tau$ and the angular frequency
+$\omega = \qty{1.6}{rad.s^{-1}}$. Quantities and units are set with \verb|siunitx|, for example
+\qty{298.15}{K}, \qty{1.013}{bar} and \qty{4.2e-3}{m^2.s^{-1}}; formulas with \verb|mhchem|, for example
+\ce{CO2} and \ce{CH4 + 2 O2 -> CO2 + 2 H2O}.
+
+\subsection{Lists and placeholders}
+A list is set without extra space between items:
+\begin{itemize}
+  \item the first item of the list;
+  \item a second item, long enough to run over to a second line of the column, which hangs;
+  \item and the last item.
+\end{itemize}
+Text that is still missing is marked as a placeholder: the sample size is \ph{N = ?}. The class option
+\verb|final| turns every placeholder into an error, so that a final version cannot be built with one left.
+
+\section{Results}
+\Cref{fig:column} shows the decay of three oscillators, \cref{tab:wide} the values used, and
+\cref{eq:oscillator} the model; panel references are written as \panel{a}.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics{figures/column}
+  \caption{Displacement of three damped oscillators with decay times of 2, 3.5 and \qty{6}{s} (lines) and noisy
+  samples of the first one (circles). The figure is \qty{84.7}{mm} wide and is included at its printed size.}
+  \label{fig:column}
+\end{figure}
+
+\begin{table*}[t]
+  \caption{Parameters of the example. A table across both columns is set in \texttt{table*}; numbers are aligned on
+  the decimal marker.}
+  \label{tab:wide}
+  \centering
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}l S[table-format=1.1] S[table-format=1.2]
+      S[table-format=2.1] S[table-format=1.3] l@{}}
+    \toprule
+    Series & {$\tau$ / \unit{s}} & {$\omega$ / \unit{rad.s^{-1}}} & {Samples} & {Noise / \unit{mm}} & Note \\
+    \midrule
+    A & 2.0 & 1.60 & 20 & 0.040 & sampled \\
+    B & 3.5 & 1.60 & 0 & 0.000 & model only \\
+    C & 6.0 & 1.60 & 0 & 0.000 & model only \\
+    \bottomrule
+  \end{tabular*}
+\end{table*}
+
+The summary box below holds a short statement, such as the significance of the work, and can stand anywhere in the
+text.
+
+\summarybox[Significance]{A short statement in a light grey box, without a frame. The title is set in small capitals
+of the sans-serif font, like the labels of the abstract and the keywords.}
+
+The FAIR principles ask that data be findable, accessible, interoperable and reusable.\cite{wilkinson2016} The
+figures of this example are drawn by a script that is kept with the document.
+
+\section{Conclusions}
+The class and the Word template give one look for preprints, supplements and drafts. Their files carry the version
+of the style, and a project keeps a copy of the files pinned to one version.
+
+\section*{Acknowledgements}
+Acknowledgements are an unnumbered section, as are the statements on data availability and on conflicts of interest.
+
+\section*{Data availability}
+The figures are drawn by the script \texttt{make\_figures.py} in the folder \texttt{figures}.
+
+\bibliography{example}
+
+\end{document}
