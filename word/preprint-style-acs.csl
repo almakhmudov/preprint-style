@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- preprint-style v0.1.0: word/preprint-style-acs.csl. Derived from american-chemical-society.csl of
+<!-- preprint-style v0.1.1: word/preprint-style-acs.csl. Derived from american-chemical-society.csl of
      https://github.com/citation-style-language/styles, commit a81be93326fd9e0cdb23d345572141bd5ffbe154
      (2026-08-28), so that Zotero writes the reference list as achemso.bst does in the LaTeX class:
      "DOI: ..." instead of a link, no issue numbers, all authors up to 15 and the first author and

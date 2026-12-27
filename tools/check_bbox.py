@@ -1,4 +1,4 @@
-"""Check that no word of a PDF lies outside the 177.8 mm text block (preprint-style v0.1.0).
+"""Check that no word of a PDF lies outside the 177.8 mm text block (preprint-style v0.1.1).
 
     python tools/check_bbox.py                 the four example PDFs, LaTeX and Word
     python tools/check_bbox.py FILE.pdf …      other PDFs on A4 or US letter

@@ -1,4 +1,4 @@
-"""Write word/example.docx (preprint-style v0.1.0): the dummy content of latex/example/main.tex, in the Word styles.
+"""Write word/example.docx (preprint-style v0.1.1): the dummy content of latex/example/main.tex, in the Word styles.
 
     python tools/build_example_docx.py           write word/example.docx
     python tools/build_example_docx.py --check   build again in memory and compare the XML parts with the file

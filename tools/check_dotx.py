@@ -1,4 +1,4 @@
-"""List the styles and page settings of a Word template or document (preprint-style v0.1.0). Standard library only.
+"""List the styles and page settings of a Word template or document (preprint-style v0.1.1). Standard library only.
 
     python tools/check_dotx.py word/preprint-style.dotx [more files]
 

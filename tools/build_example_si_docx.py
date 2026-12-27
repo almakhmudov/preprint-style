@@ -1,4 +1,4 @@
-"""Write word/example-si.docx (preprint-style v0.1.0): the dummy content of latex/example/supplement.tex.
+"""Write word/example-si.docx (preprint-style v0.1.1): the dummy content of latex/example/supplement.tex.
 
     python tools/build_example_si_docx.py           write word/example-si.docx
     python tools/build_example_si_docx.py --check   build again in memory and compare the XML parts with the file

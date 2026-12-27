@@ -8,8 +8,17 @@ authors:
     given-names: Albert
     affiliation: "KU Leuven"
     orcid: "https://orcid.org/0000-0002-0776-4930"
-version: 0.1.0
+version: 0.1.1
 date-released: 2026-12-27
+# The DOI of all versions: it stays valid at every release. Zenodo mints a version's own DOI only after its release.
+doi: 10.5281/zenodo.25699082
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25699082
+    description: "All versions; resolves to the latest one"
+  - type: doi
+    value: 10.5281/zenodo.25699083
+    description: "Version 0.1.0"
 license: MIT
 repository-code: "https://github.com/almakhmudov/preprint-style"
 keywords:

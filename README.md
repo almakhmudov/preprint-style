@@ -1,5 +1,7 @@
 # preprint-style
 
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25699082-blue)](https://doi.org/10.5281/zenodo.25699082)
+
 One look for preprints and their supplementary information, in LaTeX and in Word: the same A4 page, two columns of
 85 mm in a 177.8 mm text block, fonts, sizes, headings, captions, tables and ACS-style references. Figures drawn at
 their printed size with the matching figure style, [figure-style](https://github.com/almakhmudov/figure-style), go
@@ -17,7 +19,7 @@ The examples, with dummy content: [main text](latex/example/main.pdf) and
 Copy the files into the project, pinned to one version, so that the manuscript does not change when the style does:
 
 ```sh
-v=v0.1.0
+v=v0.1.1
 base=https://raw.githubusercontent.com/almakhmudov/preprint-style/$v
 curl -LO $base/latex/preprintstyle.cls          # LaTeX
 curl -LO $base/word/preprint-style.dotx         # Word, main text
@@ -64,7 +66,17 @@ and apply the styles from the Styles pane. Install `preprint-style-acs.csl` in Z
 
 ## How to cite
 
-"Cite this repository" on GitHub reads [`CITATION.cff`](CITATION.cff). Cite the version you used.
+Cite the version you used, with its own DOI. For version 0.1.0:
+
+> Makhmudov, A. (2026). *preprint-style* (Version v0.1.0) [Computer software]. Zenodo.
+> https://doi.org/10.5281/zenodo.25699083
+
+| version | DOI |
+|---|---|
+| all versions (resolves to the latest) | [10.5281/zenodo.25699082](https://doi.org/10.5281/zenodo.25699082) |
+| 0.1.0 | [10.5281/zenodo.25699083](https://doi.org/10.5281/zenodo.25699083) |
+
+"Cite this repository" on GitHub reads [`CITATION.cff`](CITATION.cff) and gives the DOI of all versions.
 
 ## Licence
 

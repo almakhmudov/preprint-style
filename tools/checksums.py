@@ -1,4 +1,4 @@
-"""SHA-256 checksums of the files that projects copy (preprint-style v0.1.0).
+"""SHA-256 checksums of the files that projects copy (preprint-style v0.1.1).
 
     python tools/checksums.py                 write SHA256SUMS for this version
     python tools/checksums.py --verify        check the files of this repository against SHA256SUMS

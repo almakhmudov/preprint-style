@@ -1,4 +1,4 @@
-"""Build and check the LaTeX examples of preprint-style v0.1.0.
+"""Build and check the LaTeX examples of preprint-style v0.1.1.
 
     python tools/check_latex.py
 

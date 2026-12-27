@@ -1,4 +1,4 @@
-"""Write the title and authors into the document information of a PDF exported by Word (preprint-style v0.1.0).
+"""Write the title and authors into the document information of a PDF exported by Word (preprint-style v0.1.1).
 
     python tools/pdf_info.py word/example.pdf "Title" "Author, Author"
 

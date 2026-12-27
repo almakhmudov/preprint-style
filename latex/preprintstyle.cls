@@ -1,4 +1,4 @@
-% preprintstyle.cls -- preprint-style v0.1.0
+% preprintstyle.cls -- preprint-style v0.1.1
 % One look for preprints and their supplementary information; the Word templates
 % word/preprint-style.dotx and word/preprint-style-si.dotx have the same page, fonts, sizes and spacing.
 % https://github.com/almakhmudov/preprint-style -- MIT licence, see LICENSE.
@@ -6,7 +6,7 @@
 % Options: a4paper (default) | letterpaper, si, lineno, noplaceholders.
 % Other options go to article.
 \NeedsTeXFormat{LaTeX2e}[2023/11/01]
-\ProvidesClass{preprintstyle}[2026/12/27 v0.1.0 preprint-style]
+\ProvidesClass{preprintstyle}[2026/12/27 v0.1.1 preprint-style]
 
 % ---------------------------------------------------------------- options
 \newif\ifpps@twocol  \pps@twocoltrue
@@ -389,7 +389,7 @@
   \RequirePackage{hyperref}%
   \hypersetup{colorlinks=true, linkcolor=black, citecolor=black, filecolor=black,
     urlcolor=ppsblue, bookmarksnumbered=true, pdfdisplaydoctitle=true,
-    pdfcreator={LaTeX with preprint-style v0.1.0}}%
+    pdfcreator={LaTeX with preprint-style v0.1.1}}%
   \pdfstringdefDisableCommands{\def\ph#1{#1}\def\panel#1{(#1)}\def\pps@orcid#1{}%
     \def\textsuperscript#1{}\def\\{ }}%
   \RequirePackage[capitalise,noabbrev]{cleveref}%

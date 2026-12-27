@@ -1,4 +1,4 @@
-"""Build the Word templates of preprint-style v0.1.0 from this script alone (standard library only).
+"""Build the Word templates of preprint-style v0.1.1 from this script alone (standard library only).
 
 The page, fonts, sizes and spacing are those of latex/preprintstyle.cls; the numbers below are the same numbers.
 
@@ -18,7 +18,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from xml.sax.saxutils import escape
 
-VERSION = "0.1.0"
+VERSION = "0.1.1"
 ROOT = Path(__file__).resolve().parent.parent
 WORD = ROOT / "word"
 ZIP_DATE = (1980, 1, 1, 0, 0, 0)

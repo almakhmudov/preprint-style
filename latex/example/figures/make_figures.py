@@ -1,4 +1,5 @@
-"""Example figures of preprint-style v0.1.0, drawn with figure-style v0.3.0 and synthetic data.
+"""Example figures of preprint-style v0.1.1, drawn with figure-style v0.4.0 and synthetic data.
+Every numeric axis starts and ends on a major tick, and nothing touches the frame.
 
 column.pdf/png: one column, 84.7 mm wide (ACS single column; the text column is 85 mm).
 fullwidth.pdf/png: the full text block, 177.8 mm wide (ACS double column).
@@ -23,6 +24,23 @@ SEED = 20261227
 HERE = Path(__file__).parent
 
 
+def span(start: float, stop: float, step: float) -> np.ndarray:
+    """Major ticks from start to stop."""
+    return np.round(np.arange(start, stop + step / 2, step), 10)
+
+
+def on_ticks(
+    ax: plt.Axes, x: tuple[float, float, float] | None = None, y: tuple[float, float, float] | None = None
+) -> None:
+    """Set the major ticks and the limits of an axis together, so that the axis ends on its outer ticks."""
+    if x is not None:
+        ax.set_xticks(span(*x))
+        ax.set_xlim(x[0], x[1])
+    if y is not None:
+        ax.set_yticks(span(*y))
+        ax.set_ylim(y[0], y[1])
+
+
 def column() -> plt.Figure:
     """Three damped oscillations and noisy samples of the first one."""
     rng = np.random.default_rng(SEED)
@@ -35,8 +53,7 @@ def column() -> plt.Figure:
     ax.plot(sample, noisy, "o", color="black", markerfacecolor="white", label="Samples", zorder=4)
     ax.set_xlabel(fs.label("Time", "s", JOURNAL))
     ax.set_ylabel(fs.label("Displacement", "mm", JOURNAL))
-    ax.set_xlim(0, 10)
-    ax.set_ylim(-1.0, 1.45)
+    on_ticks(ax, x=(0, 10, 2), y=(-1, 1.5, 0.5))
     ax.legend(ncols=2, loc="upper right")
     return fig
 
@@ -47,13 +64,16 @@ def fullwidth() -> plt.Figure:
     fig, axes = plt.subplots(1, 3, figsize=fs.figsize(JOURNAL, "double", height_mm=52), layout="constrained")
 
     values = rng.normal(1.0, 0.25, 4000)
-    axes[0].hist(values, bins=40, density=True, histtype="stepfilled", color="#56B4E9", edgecolor="#0072B2")
+    axes[0].hist(
+        values, bins=span(0, 2, 0.05), density=True, histtype="stepfilled", color="#56B4E9", edgecolor="#0072B2"
+    )
     grid = np.linspace(0, 2, 200)
     axes[0].plot(grid, np.exp(-((grid - 1.0) ** 2) / (2 * 0.25**2)) / (0.25 * np.sqrt(2 * np.pi)), color="black")
     axes[0].set_xlabel(fs.label("Length", "mm", JOURNAL))
     axes[0].set_ylabel(fs.label("Density", "mm$^{-1}$", JOURNAL))
+    on_ticks(axes[0], x=(0, 2, 0.5), y=(0, 2, 0.5))
 
-    x = rng.uniform(0, 10, 60)
+    x = rng.uniform(0.5, 9.5, 60)  # inside the axis, so that no marker sits on the frame
     y = 0.8 * x + 1.0 + rng.normal(0, 0.6, x.size)
     axes[1].plot(x, y, "o", label="Measured")
     slope, intercept = np.polyfit(x, y, 1)
@@ -61,17 +81,20 @@ def fullwidth() -> plt.Figure:
     axes[1].set_xlabel(fs.label("Load", "N", JOURNAL))
     axes[1].set_ylabel(fs.label("Extension", "mm", JOURNAL))
     axes[1].legend(loc="upper left")
+    on_ticks(axes[1], x=(0, 10, 2), y=(0, 12, 2))
 
     g = np.linspace(-3, 3, 61)
     xx, yy = np.meshgrid(g, g)
-    field = xx * np.exp(-(xx**2 + yy**2) / 2)
-    limit = float(np.abs(field).max())
-    mesh = axes[2].pcolormesh(g, g, field, cmap="figure_style.diverging", vmin=-limit, vmax=limit, rasterized=True)
-    bar = fig.colorbar(mesh, ax=axes[2])
+    field = 0.6 * xx * np.exp(-(xx**2 + yy**2 - 1) / 2)  # extremes -0.6 and 0.6, at x = -1 and 1
+    mesh = axes[2].pcolormesh(
+        g, g, field, cmap="figure_style.diverging", vmin=-0.6, vmax=0.6, shading="gouraud", rasterized=True
+    )
+    bar = fig.colorbar(mesh, ax=axes[2], ticks=span(-0.6, 0.6, 0.3))
     bar.set_label(fs.label("Potential", "V", JOURNAL))
     axes[2].set_xlabel(fs.label("$x$", "cm", JOURNAL))
     axes[2].set_ylabel(fs.label("$y$", "cm", JOURNAL))
     axes[2].set_aspect("equal")
+    on_ticks(axes[2], x=(-3, 3, 1), y=(-3, 3, 1))
 
     fs.panel_labels(axes, JOURNAL)
     return fig

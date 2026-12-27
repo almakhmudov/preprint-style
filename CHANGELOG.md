@@ -3,6 +3,15 @@
 Versions follow [semantic versioning](https://semver.org). A change that alters how an existing document looks is at
 least a minor version.
 
+## 0.1.1 (2026-12-27)
+
+- Example figures drawn with figure-style v0.4.0 (inward minor ticks, smooth heat map); every numeric axis starts
+  and ends on a major tick, and nothing touches the frame. The LaTeX and Word examples, their PDFs and the pictures
+  in `docs/` built again. The class, the templates and the citation style are unchanged apart from their version.
+- Checks on GitHub Actions install `texlive-publishers` and `texlive-plain-generic`; `tools/check_latex.py` prints
+  the LaTeX errors when latexmk fails.
+- Zenodo DOIs of version 0.1.0 and of all versions in `README.md` and `CITATION.cff`.
+
 ## 0.1.0 (2026-12-27)
 
 First version.
