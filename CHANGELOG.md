@@ -16,5 +16,8 @@ First version.
   supplementary information. `tools/check_dotx.py` lists every style and the sections.
 - Examples in LaTeX and Word with dummy content and two figures drawn with figure-style v0.3.0; the Word example
   exported to PDF by Word.
-- `SHA256SUMS` for the five distributed files, `tools/checksums.py` to write and verify it.
+- Zotero citation style `word/preprint-style-acs.csl` ("ACS (preprint-style)", CC BY-SA 3.0), derived from the CSL
+  "American Chemical Society" style so that Word references read as the LaTeX ones; `tools/check_csl.py` compares
+  them entry by entry with pandoc.
+- `SHA256SUMS` for the six distributed files, `tools/checksums.py` to write and verify it.
 - Checks on GitHub Actions: LaTeX examples and option variants with TeX Live, reproducible Word templates.

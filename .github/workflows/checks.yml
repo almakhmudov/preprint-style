@@ -17,8 +17,9 @@ jobs:
           sudo apt-get update
           sudo apt-get install --no-install-recommends -y latexmk texlive-latex-recommended texlive-latex-extra \
             texlive-fonts-recommended texlive-fonts-extra tex-gyre texlive-science \
-            poppler-utils
+            poppler-utils pandoc
       - run: python3 tools/check_latex.py
+      - run: python3 tools/check_csl.py
 
   # Word templates and example: rebuild gives the same XML parts; styles and sections; checksums
   word:

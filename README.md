@@ -17,7 +17,8 @@ The examples, with dummy content: [LaTeX, two columns](latex/example/main.pdf),
 | `word/preprint-style.dotx` | Word template, A4, two columns |
 | `word/preprint-style-si.dotx` | Word template, A4, one column, supplementary information |
 | `word/preprint-style-letter.dotx`, `word/preprint-style-si-letter.dotx` | the same on US letter paper |
-| `SHA256SUMS` | checksums of these five files for this version |
+| `word/preprint-style-acs.csl` | Zotero citation style "ACS (preprint-style)": references as in the LaTeX class |
+| `SHA256SUMS` | checksums of these six files for this version |
 | `latex/example/`, `word/example.docx` | the examples and their figures |
 | `tools/` | generator and checker of the Word templates, checks of the LaTeX examples |
 
@@ -31,6 +32,7 @@ document properties (File, Properties) and in `word/styles.xml`.
 v=v0.1.0
 curl -LO https://raw.githubusercontent.com/almakhmudov/preprint-style/$v/latex/preprintstyle.cls
 curl -LO https://raw.githubusercontent.com/almakhmudov/preprint-style/$v/word/preprint-style.dotx
+curl -LO https://raw.githubusercontent.com/almakhmudov/preprint-style/$v/word/preprint-style-acs.csl
 ```
 
 To check later that the copies are still those of the version, compare them with that version's `SHA256SUMS`:
@@ -174,13 +176,20 @@ supplement, write "Figure S" before the number field.
 equation options. On Windows it must be installed first ([STIX fonts](https://github.com/stipub/stixfonts)). The
 templates keep Cambria Math, which every copy of Word has.
 
-**References.** Use Zotero with the citation style "American Chemical Society" (Document Preferences in the Zotero
-tab). The paragraph style Bibliography is set for the list: 8 / 10 pt Times New Roman, the number in parentheses
-hanging 5 mm. This has not yet been tested with Zotero, which may set its own indent and spacing on the list; if it
-does, select the list and apply the style Bibliography again. Zotero's style (the ACS Guide 2026 revision of the CSL
-repository) differs from `achemso.bst` in details: it writes the DOI as `https://doi.org/...` without "DOI:",
-prints issue numbers, sets article titles in title case, uses the short journal name where Zotero has one and
-lists all authors.
+**References.** Use Zotero with the citation style `word/preprint-style-acs.csl`, "ACS (preprint-style)". Install
+it once: double-click the file, or in Zotero's settings, Cite, the + button, choose the file. Then choose it in
+the Zotero tab of Word, Document Preferences. It writes the references as `achemso.bst` does in the LaTeX class:
+superscript numbers, article titles as stored, the full journal name, year in bold, volume in italic, no issue
+number, "DOI: ..." at the end; all authors up to 15, and from 16 the first author and "et al.".
+`tools/check_csl.py` checks this entry by entry against the LaTeX output.
+
+The paragraph style Bibliography shapes the list: 8 / 10 pt Times New Roman, the number in parentheses hanging
+5 mm. This has not yet been tested with Zotero, which may set its own indent and spacing on the list; if it does,
+select the list and apply the style Bibliography again.
+
+The style is derived from "American Chemical Society" of the CSL repository (ACS Guide 2026 revision, commit
+`a81be93` of 2026-08-28), which instead links the DOI, prints issue numbers, sets titles in title case, uses the
+short journal name and lists all authors.
 
 ## Known differences between LaTeX and Word
 
@@ -194,8 +203,11 @@ lists all authors.
   LaTeX does not.
 - **Run-in headings** (`\paragraph`) have 3 pt above them in LaTeX; in Word they are the character style Run-in
   Heading at the start of a normal paragraph.
-- **References**: see above. The Word example types in the LaTeX output, so that the two can be compared.
-- **Tested with** TeX Live 2025 and Microsoft Word for Mac; not yet with Word for Windows or with Zotero.
+- **References.** The same text with `preprint-style-acs.csl`, checked for the example and for lists of 2, 15
+  and 16 authors. A BibTeX entry with "and others" and fewer than 16 names prints "others" in LaTeX; Zotero
+  has no such entry.
+- **Tested with** TeX Live 2025, Microsoft Word for Mac and pandoc 3.15 (citeproc) for the citation style; not
+  yet with Word for Windows or inside Zotero.
 
 ## Development
 
@@ -207,6 +219,7 @@ pixi run latex           # build the LaTeX examples (TeX Live on PATH)
 pixi run check-latex     # examples, option variants, the final option, embedded fonts
 pixi run -e figures figures   # draw the example figures with figure-style v0.3.0
 pixi run -e figures compare   # docs/latex-word.png
+pixi run check-csl       # the Zotero style against the LaTeX references (pandoc)
 pixi run checksums       # write SHA256SUMS after a change to a distributed file
 ```
 
@@ -221,5 +234,7 @@ The reasons behind the style, and what is still open, are in [`STYLE_GUIDE.md`](
 
 ## Licence
 
-MIT (see `LICENSE`). The example references in `latex/example/example.bib` are real publications; their metadata
+MIT (see `LICENSE`), except `word/preprint-style-acs.csl`: like the CSL style it is derived from, it is under the
+[Creative Commons Attribution-ShareAlike 3.0 licence](https://creativecommons.org/licenses/by-sa/3.0/), with the
+attribution to its original authors kept in the file. The example references in `latex/example/example.bib` are real publications; their metadata
 are from Crossref.

@@ -10,6 +10,7 @@ license = "MIT"
 [dependencies]
 python = ">=3.11,<3.14"
 poppler = "*"
+pandoc = ">=3.15,<4"
 
 [tasks]
 # Word templates and example document, written by standard-library Python
@@ -19,6 +20,7 @@ reproducible = "python tools/build_dotx.py --check && python tools/build_example
 # LaTeX examples (latexmk and pdflatex from the TeX distribution on PATH)
 latex = { cmd = "latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex supplement.tex", cwd = "latex/example" }
 check-latex = "python tools/check_latex.py"
+check-csl = "python tools/check_csl.py"
 checksums = "python tools/checksums.py"
 verify = "python tools/checksums.py --verify"
 

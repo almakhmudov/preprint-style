@@ -47,7 +47,9 @@ The record of what this style decides and why. The settings themselves are in `l
 - **Summary box.** Light grey fill, no frame, 5 pt padding; a small title in the label style; text 9 / 11 pt.
 - **Placeholders.** Bold red; the LaTeX option `final` turns any placeholder left into an error.
 - **References.** ACS style with article titles and DOIs, numbered superscript citations: `achemso.bst` with
-  natbib in LaTeX, Zotero's "American Chemical Society" CSL in Word. Reference list 8 / 10 pt, ragged right, the
+  natbib in LaTeX; in Word, `word/preprint-style-acs.csl`, derived from the CSL "American Chemical Society" style
+  so that it writes the same text as achemso (DOI as "DOI: ...", no issue numbers, all authors up to 15 and the
+  first author with "et al." from 16, titles and journal names as stored). Reference list 8 / 10 pt, ragged right, the
   number in parentheses in a hanging indent.
 - **Floats (LaTeX).** Up to 90 % of a page for floats at the top, at least 7 % text, float pages at least 80 % full
   and filled from the top, so that a figure is rarely alone on a page in the middle of white space. `\raggedbottom`.
@@ -72,8 +74,6 @@ The record of what this style decides and why. The settings themselves are in `l
 - Maths font in Word: Cambria Math (every Word has it) or STIX Two Math (closer to Times; part of macOS, to be
   installed on Windows). The templates keep Cambria Math for now.
 - A style for footnotes beyond their size (8 / 10 pt).
-- Whether the bibliography in LaTeX should follow the 2026 ACS Guide in the details where Zotero's CSL already does
-  (DOI as a link, issue numbers, all authors).
 - A thesis or report variant.
 
 ## Decision log
@@ -88,3 +88,6 @@ The record of what this style decides and why. The settings themselves are in `l
   177.8 mm; internal links black; code in TeX Gyre Cursor and Courier New; Word templates for letter paper as
   separate files; the rule under the title block is the bottom border of the Keywords paragraph in Word, so the
   supplement templates keep a Keywords line.
+- 2026-12-27: references: achemso.bst in LaTeX, and in Word a CSL style derived from the CSL "American Chemical
+  Society" style that matches its output, rather than moving LaTeX towards the CSL repository's ACS Guide 2026
+  details. The CSL file keeps its CC BY-SA 3.0 licence.

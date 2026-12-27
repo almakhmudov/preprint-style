@@ -4,8 +4,8 @@
     python tools/build_example_docx.py --check   build again in memory and compare the XML parts with the file
 
 The styles, numbering, settings, headers and footers are those of word/preprint-style.dotx (same generator).
-Citations and the reference list are typed in as achemso.bst writes them in the LaTeX example, so that the two
-can be compared line by line; Zotero's American Chemical Society style differs in details (see README.md).
+Citations and the reference list are typed in as achemso.bst writes them in the LaTeX example; Zotero writes the
+same text with word/preprint-style-acs.csl (tools/check_csl.py compares the three).
 """
 
 from __future__ import annotations
