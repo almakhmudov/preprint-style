@@ -9,7 +9,8 @@ in at 100 %.
 
 The examples, with dummy content: [main text](latex/example/main.pdf) and
 [supplement](latex/example/supplement.pdf) in LaTeX; [main text](word/example.pdf) and
-[supplement](word/example-si.pdf) in Word.
+[supplement](word/example-si.pdf) in Word. Matching figure style:
+[figure-style](https://github.com/almakhmudov/figure-style).
 
 ## Installation
 
