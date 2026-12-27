@@ -10,7 +10,7 @@ First version.
 - LaTeX class `preprintstyle.cls` on top of `article`: two columns of 85 mm in a 177.8 mm text block, or one column
   of 140 mm; A4 or US letter; options `si`, `lineno`, `final` and `cleveref`; title block with affiliations and the
   corresponding author, abstract and keywords across the full width; numbered sans-serif headings; 8 pt sans-serif
-  captions and tables with booktabs rules; `\ph`, `\panel` and `\summarybox`; ACS references with titles and DOIs
+  captions and tables with booktabs rules; `\ph` and `\panel`; ACS references with titles and DOIs
   through achemso; PDF title and authors from the title block.
 - Word templates with the same layout and styles, written by `tools/build_dotx.py`: A4 and letter, two columns and
   supplementary information. `tools/check_dotx.py` lists every style and the sections.

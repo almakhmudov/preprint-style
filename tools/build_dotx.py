@@ -47,7 +47,6 @@ BLUE = "0072B2"
 RED = "CC0000"
 GREY = "666666"
 RULE = "808080"
-BOX = "F2F2F2"
 SERIF = "Times New Roman"
 SANS = "Arial"
 MONO = "Courier New"
@@ -184,8 +183,6 @@ BUILTIN = {"Normal", "Title", "Body Text", "Hyperlink", "Bibliography", "List Bu
 
 
 def styles_xml(v: Variant) -> str:
-    box_bdr = "".join(border(s, BOX, 4, 5) for s in ("top", "left", "bottom", "right"))
-    box_ind = f'<w:ind w:left="{100 + 20}" w:right="{100 + 20}"/>'  # 5 pt padding plus the 0.5 pt edge
     eq_tabs = (
         f'<w:tabs><w:tab w:val="center" w:pos="{v.column // 2}"/><w:tab w:val="right" w:pos="{v.column}"/></w:tabs>'
     )
@@ -260,13 +257,7 @@ def styles_xml(v: Variant) -> str:
                f"{fonts(SANS)}{size(8)}", nxt="FirstParagraph", extra='<w:uiPriority w:val="35"/><w:unhideWhenUsed/>'),
         pstyle("TableText", "Table Text", f'{spacing(0, 0, 10)}<w:jc w:val="left"/>', f"{fonts(SANS)}{size(8)}"),
         pstyle("Equation", "Equation", f"{eq_tabs}{spacing(6, 6)}<w:jc w:val=\"left\"/>", nxt="FirstParagraph"),
-        # ---- box, lists, references, notes
-        pstyle("SummaryBoxTitle", "Summary Box Title",
-               f'<w:keepNext/><w:pBdr>{box_bdr}</w:pBdr><w:shd w:val="clear" w:color="auto" w:fill="{BOX}"/>'
-               f'{spacing(8, 3, 10)}{box_ind}<w:jc w:val="left"/>', label_rpr(), nxt="SummaryBox"),
-        pstyle("SummaryBox", "Summary Box",
-               f'<w:pBdr>{box_bdr}</w:pBdr><w:shd w:val="clear" w:color="auto" w:fill="{BOX}"/>'
-               f'<w:contextualSpacing/>{spacing(0, 8, 11)}{box_ind}<w:jc w:val="both"/>', size(9), nxt="SummaryBox"),
+        # ---- lists, references, notes
         pstyle("ListBullet", "List Bullet",
                f'<w:numPr><w:numId w:val="2"/></w:numPr><w:ind w:left="{LIST_INDENT}" w:hanging="{LIST_INDENT}"/>',
                nxt="ListBullet"),

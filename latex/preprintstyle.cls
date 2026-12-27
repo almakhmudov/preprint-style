@@ -81,7 +81,6 @@
 \definecolor{ppsred}{HTML}{CC0000}    % placeholders
 \definecolor{ppsgrey}{HTML}{666666}   % running heads, line numbers
 \definecolor{ppsrule}{HTML}{808080}   % rules of the title block
-\definecolor{ppsbox}{HTML}{F2F2F2}    % fill of \summarybox
 
 % sizes: 10/12 body, 9/11 small, 8/10 captions, tables, references, notes
 \renewcommand\small{\@setfontsize\small{9}{11}}
@@ -212,16 +211,6 @@
 
 % \panel{a}: a reference to a panel, written as in figure-style, "(a)"
 \newcommand\panel[1]{\textup{(#1)}}
-
-% \summarybox[Title]{text}: light grey box with a small capital title
-\newlength\pps@boxpad \setlength\pps@boxpad{5pt}
-\NewDocumentCommand\summarybox{O{Summary} +m}{%
-  \par\addvspace{8pt plus 2pt}%
-  \noindent{\setlength\fboxsep{\pps@boxpad}%
-  \colorbox{ppsbox}{\parbox{\dimexpr\linewidth-2\pps@boxpad\relax}{%
-    \pps@label{#1}\par\vspace{3pt}%
-    \fontsize{9}{11}\selectfont\setlength\parindent{9pt}\noindent #2\par}}}%
-  \par\addvspace{8pt plus 2pt}}
 
 % ---------------------------------------------------------------- title block
 % \title, \runningtitle, \author[marks]{name}, \affiliation[mark]{address},

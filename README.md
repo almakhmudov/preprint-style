@@ -75,7 +75,6 @@ the text block. In the one-column layout, full-width figures and tables (`figure
 | heading 1, 2, 3 | Heros bold, bold, italic | Arial bold, bold, italic | 11 / 13, 10 / 12, 10 / 12 pt |
 | captions, tables | Heros, label bold | Arial, label bold | 8 / 10 pt |
 | references | Termes | Times New Roman | 8 / 10 pt, ragged right |
-| summary box | Termes on a light grey fill | Times New Roman on a light grey fill | 9 / 11 pt |
 | running head, page number | Heros, grey | Arial, grey | 8 pt |
 | code | TeX Gyre Cursor | Courier New | 10 pt |
 
@@ -119,7 +118,6 @@ both programs, because Word cannot colour them.
 |---|---|
 | `\ph{text}` | placeholder in bold red; the log counts the placeholders left; also in headings and captions |
 | `\panel{a}` | a panel letter as in figure-style: (a) |
-| `\summarybox[Significance]{text}` | a statement in a light grey box with a small title; default title "Summary" |
 | `\cite{key}` | superscript number; write it before the punctuation, it moves after it |
 
 The class loads amsmath, newtxmath, siunitx, mhchem (version 4), booktabs, graphicx, microtype, caption, titlesec,
@@ -152,7 +150,6 @@ pane; the important ones:
 | Figure, caption, Caption Label | the paragraph that holds a picture, its caption, and the bold "Figure 1." |
 | Table Text and the table style Booktabs | tables with rules as in LaTeX |
 | Equation | Tab, the equation, Tab, the number: centred, number at the right edge of the column |
-| Summary Box Title, Summary Box | the grey box |
 | List Bullet, List Number | lists |
 | Bibliography | the reference list |
 | Placeholder, Code, Run-in Heading, Hyperlink | character styles |

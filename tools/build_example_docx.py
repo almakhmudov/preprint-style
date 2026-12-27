@@ -184,9 +184,10 @@ def table(columns: list[tuple[int, str]], rows: list[list[str]]) -> str:
     return "".join(out)
 
 
-def break_paragraph(sect: str) -> str:
-    """An empty paragraph that ends a section (Word keeps section properties in a paragraph)."""
-    return f'<w:p><w:pPr><w:spacing w:before="0" w:after="0" w:line="20" w:lineRule="exact"/>{sect}</w:pPr></w:p>'
+def break_paragraph(sect: str, before: int = 0) -> str:
+    """An empty paragraph that ends a section (Word keeps section properties in a paragraph); before in points."""
+    return (f'<w:p><w:pPr><w:spacing w:before="{before * 20}" w:after="0" w:line="20" w:lineRule="exact"/>{sect}'
+            '</w:pPr></w:p>')
 
 
 # ------------------------------------------------------------------ content of main.tex
@@ -209,8 +210,8 @@ def body() -> str:
         abstract=t(
             "This document shows every element of the preprint-style class with dummy content: the title block, an "
             "abstract and keywords that span the full width, numbered headings on three levels, a figure of one "
-            "column, a table across both columns, an equation, quantities with units, a chemical formula, a summary "
-            "box, a list, a placeholder and references in the style of the American Chemical Society. The Word "
+            "column, a table across both columns, an equation, quantities with units, a chemical formula, a list, "
+            "a placeholder and references in the style of the American Chemical Society. The Word "
             "template of the same version sets the same page with the same fonts, sizes and spacing, so that a "
             "manuscript looks alike in either program."
         ),
@@ -268,11 +269,10 @@ def body() -> str:
     out += figure("column", 1, [t("Displacement of three damped oscillators with decay times of 2, 3.5 and "),
                                 qty("6", "s"), t(" (lines) and noisy samples of the first one (circles). The figure is "),
                                 qty("84.7", "mm"), t(" wide and is included at its printed size.")])
-    out.append(p("BodyText", t("The summary box below holds a short statement, such as the significance of the work, "
-                               "and can stand anywhere in the text.")))
 
     # full-width table: a one-column section between two continuous breaks
     out.append(break_paragraph(b.sect_pr(V, cols=2, continuous=True)))
+    # the caption stands above the table and is kept with it on one page
     out.append(p("caption", t("Table ", '<w:rStyle w:val="CaptionLabel"/>'),
                  seq("Table", 1).replace("<w:r><w:t>", '<w:r><w:rPr><w:rStyle w:val="CaptionLabel"/></w:rPr><w:t>'),
                  t(". ", '<w:rStyle w:val="CaptionLabel"/>'),
@@ -287,12 +287,10 @@ def body() -> str:
         [t("B"), t("3.5"), t("1.60"), t("0"), t("0.000"), t("model only")],
         [t("C"), t("6.0"), t("1.60"), t("0"), t("0.000"), t("model only")],
     ]
+    out[-1] = out[-1].replace('<w:pStyle w:val="caption"/>', '<w:pStyle w:val="caption"/><w:keepNext/>', 1)
     out.append(table(cols, rows))
-    out.append(break_paragraph(b.sect_pr(V, cols=1, continuous=True)))
+    out.append(break_paragraph(b.sect_pr(V, cols=1, continuous=True), before=14))  # \dbltextfloatsep
 
-    out.append(p("SummaryBoxTitle", t("Significance")))
-    out.append(p("SummaryBox", t("A short statement in a light grey box, without a frame. The title is set in small "
-                                 "capitals of the sans-serif font, like the labels of the abstract and the keywords.")))
     out.append(p("BodyText", t("The FAIR principles ask that data be findable, accessible, interoperable and "
                                "reusable."), cite("5"),
                  t(" The figures of this example are drawn by a script that is kept with the document.")))

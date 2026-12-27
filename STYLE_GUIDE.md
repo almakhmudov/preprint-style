@@ -18,7 +18,7 @@ The record of what this style decides and why. The settings themselves are in `l
   for the title, headings, labels, captions, tables and running heads (TeX Gyre Heros; Arial), matching the Arial
   lettering of figure-style figures. Code in a Courier design (TeX Gyre Cursor; Courier New), so that both programs
   have it. pdfLaTeX, so that the fonts are Type 1 and embedded.
-- **Sizes.** Body 10 / 12 pt; small text 9 / 11 pt (summary box); captions, tables, references, notes,
+- **Sizes.** Body 10 / 12 pt; small text (`\small`) 9 / 11 pt; captions, tables, references, notes,
   affiliations 8 / 10 pt, as the 8 pt lettering of the figures; title 17 / 20 pt; heading 1 11 / 13 pt, headings 2
   and 3 10 / 12 pt.
 - **Paragraphs.** Justified, hyphenated, indented by 1 em (10 pt), without space between them; no indent after a
@@ -30,7 +30,7 @@ The record of what this style decides and why. The settings themselves are in `l
   Information"), title, authors with superscript affiliation marks and an asterisk for the corresponding author,
   affiliations one per line, the corresponding author's e-mail. Then abstract and keywords between two hairlines
   (0.5 pt, grey `#808080`), with their labels in a column of 25 mm.
-- **Labels.** Abstract, Keywords, the title of the summary box and the article type: sans-serif bold capitals,
+- **Labels.** Abstract, Keywords and the article type: sans-serif bold capitals,
   8 pt, tracked by 0.5 pt (60/1000 em in LaTeX). The article type in blue.
 - **Captions.** 8 / 10 pt sans-serif, justified, with a bold label "Figure 1." or "Table 1."; figure captions below
   the figure, table captions above the table.
@@ -38,13 +38,11 @@ The record of what this style decides and why. The settings themselves are in `l
   vertical rules; text flush with the ends of the rules.
 - **Equations.** Centred, numbered "(1)" at the right edge of the column.
 - **Colours.** Blue `#0072B2` (figure-style blue, Okabe-Ito) for links to web addresses and DOIs and for the article
-  type; red `#CC0000` for placeholders; grey `#666666` for running heads and line numbers; `#F2F2F2` for the fill of
-  the summary box.
+  type; red `#CC0000` for placeholders; grey `#666666` for running heads and line numbers.
 - **Links.** Web addresses and DOIs in blue; cross-references and citations in black, because Word cannot colour
   its cross-reference fields and Zotero's citations, and both programs should look alike.
 - **Running heads.** Pages after the first: short title at the left, authors (or "Supplementary Information") at the
   right, 8 pt grey sans-serif, no rule. Page number centred at the foot of every page; S1, S2 in the supplement.
-- **Summary box.** Light grey fill, no frame, 5 pt padding; a small title in the label style; text 9 / 11 pt.
 - **Placeholders.** Bold red; the LaTeX option `final` turns any placeholder left into an error.
 - **References.** ACS style with article titles and DOIs, numbered superscript citations: `achemso.bst` with
   natbib in LaTeX; in Word, `word/preprint-style-acs.csl`, derived from the CSL "American Chemical Society" style
@@ -91,3 +89,5 @@ The record of what this style decides and why. The settings themselves are in `l
 - 2026-12-27: references: achemso.bst in LaTeX, and in Word a CSL style derived from the CSL "American Chemical
   Society" style that matches its output, rather than moving LaTeX towards the CSL repository's ACS Guide 2026
   details. The CSL file keeps its CC BY-SA 3.0 licence.
+- 2026-12-27: no summary or "Significance" box: a preprint does not need one. `\summarybox` and the Word
+  styles Summary Box Title and Summary Box are removed.
