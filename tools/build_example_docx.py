@@ -319,7 +319,7 @@ def body() -> str:
                    "2007", "9", "90\u201395", "10.1109/mcse.2007.55"))
     out.append(ref(3, "Harris, C. R. et al.", "Array programming with NumPy", "Nature", "2020", "585",
                    "357\u2013362", "10.1038/s41586-020-2649-2"))
-    out.append(ref(4, "Virtanen, P. et al.", "SciPy 1.0: Fundamental algorithms for scientific computing in Python",
+    out.append(ref(4, "Virtanen, P. et al.", "SciPy 1.0: fundamental algorithms for scientific computing in Python",
                    "Nature Methods", "2020", "17", "261\u2013272", "10.1038/s41592-019-0686-2"))
     out.append(ref(5, "Wilkinson, M. D. et al.", "The FAIR Guiding Principles for scientific data management and "
                    "stewardship", "Scientific Data", "2016", "3", "160018", "10.1038/sdata.2016.18"))

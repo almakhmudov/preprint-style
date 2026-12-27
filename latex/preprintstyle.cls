@@ -199,7 +199,7 @@
 % ---------------------------------------------------------------- placeholders, panels, box
 % \ph{text}: bold red placeholder; with the option final, any \ph left is an error.
 \newcounter{pps@ph}
-\newcommand\ph[1]{%
+\NewDocumentCommand\ph{m}{%
   \ifpps@final
     \ClassError{preprintstyle}{Placeholder left in a final version:
       \detokenize{#1}}{Fill in or remove every \string\ph{} before a final build.}%
@@ -207,7 +207,8 @@
     \stepcounter{pps@ph}\textcolor{ppsred}{\bfseries #1}%
   \fi}
 \AtEndDocument{\ifnum\value{pps@ph}>0
-  \ClassWarningNoLine{preprintstyle}{\arabic{pps@ph} placeholder(s) \string\ph{} in this document}\fi}
+  \ClassWarningNoLine{preprintstyle}{\string\ph{} placeholders typeset: \arabic{pps@ph}\MessageBreak
+    (entries in the contents and lists count again)}\fi}
 
 % \panel{a}: a reference to a panel, written as in figure-style, "(a)"
 \newcommand\panel[1]{\textup{(#1)}}
@@ -255,8 +256,14 @@
 \NewDocumentCommand \articletype { m } { \tl_gset:Nn \g__pps_type_tl {#1} }
 \NewDocumentCommand \runningtitle { m } { \tl_gset:Nn \g__pps_runtitle_tl {#1} }
 \NewDocumentCommand \runningauthor { m } { \tl_gset:Nn \g__pps_runauthor_tl {#1} }
+\bool_new:N \g__pps_titledone_bool
 \RenewDocumentEnvironment { abstract } { +b }
-  { \tl_gset:Nn \g__pps_abstract_tl {#1} } { }
+  {
+    \bool_if:NT \g__pps_titledone_bool
+      { \ClassError{preprintstyle}{abstract~after~\string\maketitle}
+          {Put~the~abstract~before~\string\maketitle;~it~is~part~of~the~title~block.} }
+    \tl_gset:Nn \g__pps_abstract_tl {#1}
+  } { }
 
 \cs_new:Npn \pps_authors: { \seq_use:Nnnn \g__pps_authors_seq { ~and~ } { ,~ } { ~and~ } }
 \cs_new:Npn \pps_pdfauthors: { \seq_use:Nnnn \g__pps_pdfauthors_seq { ,~ } { ,~ } { ,~ } }
@@ -310,6 +317,7 @@
   }
 \renewcommand\maketitle
   {
+    \bool_gset_true:N \g__pps_titledone_bool
     \pps_pdfinfo:
     \ifpps@twocol \twocolumn[\pps_titleblock:] \else \pps_titleblock: \fi
     \thispagestyle{ppsfirst}

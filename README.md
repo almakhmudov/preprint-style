@@ -115,7 +115,7 @@ both programs, because Word cannot colour them.
 
 | command | effect |
 |---|---|
-| `\ph{text}` | placeholder in bold red; the log counts the placeholders left |
+| `\ph{text}` | placeholder in bold red; the log counts the placeholders left; also in headings and captions |
 | `\panel{a}` | a panel letter as in figure-style: (a) |
 | `\summarybox[Significance]{text}` | a statement in a light grey box with a small title; default title "Summary" |
 | `\cite{key}` | superscript number; write it before the punctuation, it moves after it |
@@ -125,8 +125,8 @@ fancyhdr, enumitem, xcolor, achemso and hyperref; tables are set in the sans-ser
 (0.75 pt above and below, 0.5 pt under the header). Include figures at their natural size, without `width=`, so
 that the 8 pt lettering stays 8 pt.
 
-It needs TeX Live 2023 or newer (or MiKTeX with the same packages) and pdfLaTeX; build with
-`latexmk -pdf main.tex`.
+It needs pdfLaTeX and LaTeX 2023-11-01 or newer (TeX Live 2023 or later, or MiKTeX with the same packages); it was
+tested with TeX Live 2025. Build with `latexmk -pdf main.tex`.
 
 ### References
 
@@ -161,6 +161,9 @@ in two columns. For a figure or table across both columns, insert a continuous s
 supplement template the text has one column of 140 mm; a full-width figure goes into a section between continuous
 breaks whose left and right margins are 16.1 mm (A4) or 19.05 mm (letter).
 
+**Running head.** Edit the header of the second page (double click it): short title at the left, authors at the
+right. The first page has no running head.
+
 **Captions.** Word's Insert Caption gives "Figure 1"; apply the character style Caption Label to "Figure 1." In the
 supplement, write "Figure S" before the number field.
 
@@ -172,11 +175,12 @@ equation options. On Windows it must be installed first ([STIX fonts](https://gi
 templates keep Cambria Math, which every copy of Word has.
 
 **References.** Use Zotero with the citation style "American Chemical Society" (Document Preferences in the Zotero
-tab). If the inserted list does not take the paragraph style Bibliography, select it and apply that style: 8 / 10 pt
-Times New Roman, the number in parentheses hanging 5 mm. Zotero's style (the ACS Guide 2026 revision of the CSL
+tab). The paragraph style Bibliography is set for the list: 8 / 10 pt Times New Roman, the number in parentheses
+hanging 5 mm. This has not yet been tested with Zotero, which may set its own indent and spacing on the list; if it
+does, select the list and apply the style Bibliography again. Zotero's style (the ACS Guide 2026 revision of the CSL
 repository) differs from `achemso.bst` in details: it writes the DOI as `https://doi.org/...` without "DOI:",
 prints issue numbers, sets article titles in title case, uses the short journal name where Zotero has one and
-lists all authors. The layout of the list is the same.
+lists all authors.
 
 ## Known differences between LaTeX and Word
 
@@ -191,6 +195,7 @@ lists all authors. The layout of the list is the same.
 - **Run-in headings** (`\paragraph`) have 3 pt above them in LaTeX; in Word they are the character style Run-in
   Heading at the start of a normal paragraph.
 - **References**: see above. The Word example types in the LaTeX output, so that the two can be compared.
+- **Tested with** TeX Live 2025 and Microsoft Word for Mac; not yet with Word for Windows or with Zotero.
 
 ## Development
 

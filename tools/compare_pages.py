@@ -15,8 +15,8 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parent.parent
-DPI = 72
-GAP = 24
+DPI = 144
+GAP = 48
 
 
 def render(pdf: Path, out: Path) -> Image.Image:
@@ -32,18 +32,18 @@ def main() -> None:
     with tempfile.TemporaryDirectory() as tmp:
         left = render(ROOT / "latex/example/main.pdf", Path(tmp) / "l.png")
         right = render(ROOT / "word/example.pdf", Path(tmp) / "r.png")
-    head = 28
+    head = 56
     width, height = left.width + right.width + 3 * GAP, max(left.height, right.height) + head + GAP
     canvas = Image.new("RGB", (width, height), "#E6E6E6")
     canvas.paste(left, (GAP, head))
     canvas.paste(right, (2 * GAP + left.width, head))
     draw = ImageDraw.Draw(canvas)
     try:
-        font = ImageFont.truetype("Arial.ttf", 14)
+        font = ImageFont.truetype("Arial.ttf", 28)
     except OSError:
         font = ImageFont.load_default()
-    draw.text((GAP, 7), "LaTeX (pdfLaTeX, preprintstyle.cls)", fill="#333333", font=font)
-    draw.text((2 * GAP + left.width, 7), "Word (preprint-style.dotx, exported to PDF)", fill="#333333", font=font)
+    draw.text((GAP, 14), "LaTeX (pdfLaTeX, preprintstyle.cls)", fill="#333333", font=font)
+    draw.text((2 * GAP + left.width, 14), "Word (preprint-style.dotx, exported to PDF)", fill="#333333", font=font)
     out = ROOT / "docs" / "latex-word.png"
     out.parent.mkdir(exist_ok=True)
     canvas.save(out, optimize=True)

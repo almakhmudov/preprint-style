@@ -64,6 +64,8 @@ The record of what this style decides and why. The settings themselves are in `l
   them (14.5 mm from the top, 14 mm from the foot); they depend on how Word places a line of exact height and were
   measured with Word for Mac (version current on 2026-12-27).
 - Lists: 5 mm indent, no space between items, 4 pt above and below the list in LaTeX.
+- The Word paragraph style Bibliography for lists inserted by Zotero: not yet tested with Zotero, which may set its
+  own indents and spacing.
 
 ## To be decided
 
